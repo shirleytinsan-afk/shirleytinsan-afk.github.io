@@ -2931,7 +2931,7 @@
     },
     {
       "id": "ddrmini",
-      "title": "DDRmini｜UI・モーションデザイン",
+      "title": "ミニ筐体UI｜画面設計・モーションデザイン",
       "category": "実務 · DEVICE UI & MOTION",
       "group": "Professional work",
       "summary": "量産開発で、画面構成からモーション・開発用データまで一貫して担当。",
@@ -2958,7 +2958,7 @@
       "sections": [
         {
           "id": "168:166",
-          "title": "DDRmini",
+          "title": "ミニ筐体UI",
           "blocks": [
             {
               "id": "168:167",
@@ -2969,7 +2969,7 @@
             },
             {
               "id": "168:168",
-              "text": "DDRmini｜UI・モーションデザイン",
+              "text": "ミニ筐体UI｜画面設計・モーションデザイン",
               "size": 72,
               "link": null,
               "type": "text"
@@ -3004,16 +3004,16 @@
             },
             {
               "id": "168:175",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1240",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1240",
               "w": 1440,
               "h": 1080,
               "type": "image",
               "src": "assets/168-175.png",
-              "alt": "DDRmini"
+              "alt": "ミニ筐体UI"
             },
             {
               "id": "168:176",
-              "text": "DDRmini / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3105,7 +3105,7 @@
             },
             {
               "id": "168:182",
-              "text": "DDRminiの量産開発において、メニューUIの画面構成、レイアウト、背景ビジュアル、アイコン、操作ガイド、画面遷移およびAfter Effectsによるモーション制作を単独で担当しました。",
+              "text": "ミニ筐体の量産開発において、メニューUIの画面構成、レイアウト、背景ビジュアル、アイコン、操作ガイド、画面遷移およびAfter Effectsによるモーション制作を単独で担当しました。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3119,7 +3119,7 @@
             },
             {
               "id": "168:184",
-              "text": "ゲームタイトルのロゴおよびタイトル画像には、KONAMIから提供された既存素材を使用しました。",
+              "text": "ゲームタイトルのロゴおよびタイトル画像には、権利元から提供された既存素材を使用しました。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3168,7 +3168,7 @@
             },
             {
               "id": "168:191",
-              "text": "DDRmini / 量産開発の担当経験・制作プロセス",
+              "text": "ミニ筐体UI / 量産開発の担当経験・制作プロセス",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3251,7 +3251,7 @@
             },
             {
               "id": "168:205",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1492",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1492",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3260,7 +3260,7 @@
             },
             {
               "id": "168:206",
-              "text": "DDRmini / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3336,7 +3336,7 @@
             },
             {
               "id": "168:219",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1240",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1240",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3345,7 +3345,7 @@
             },
             {
               "id": "168:220",
-              "text": "DDRmini / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3421,7 +3421,7 @@
             },
             {
               "id": "168:233",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1240",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1240",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3430,7 +3430,7 @@
             },
             {
               "id": "168:234",
-              "text": "DDRmini / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3478,7 +3478,7 @@
             },
             {
               "id": "168:244",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:2545",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:2545",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3501,7 +3501,7 @@
             },
             {
               "id": "168:248",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1372",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1372",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3510,7 +3510,7 @@
             },
             {
               "id": "168:249",
-              "text": "DDRmini / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3558,7 +3558,7 @@
             },
             {
               "id": "168:259",
-              "name": "DDRmini / Concept UI / Game settings",
+              "name": "ミニ筐体UI / Concept UI / Game settings",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3581,7 +3581,7 @@
             },
             {
               "id": "168:263",
-              "name": "DDRmini / Concept UI / Difficulty",
+              "name": "ミニ筐体UI / Concept UI / Difficulty",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3590,7 +3590,7 @@
             },
             {
               "id": "168:264",
-              "text": "DDRmini / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3638,7 +3638,7 @@
             },
             {
               "id": "168:274",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1744",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1744",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3661,7 +3661,7 @@
             },
             {
               "id": "168:278",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1806",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1806",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3684,7 +3684,7 @@
             },
             {
               "id": "168:283",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1871",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1871",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3707,7 +3707,7 @@
             },
             {
               "id": "168:287",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1944",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1944",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3730,7 +3730,7 @@
             },
             {
               "id": "168:290",
-              "text": "DDRmini / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3771,7 +3771,7 @@
             },
             {
               "id": "168:299",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1492",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1492",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3787,7 +3787,7 @@
             },
             {
               "id": "168:302",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:2006",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:2006",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3803,7 +3803,7 @@
             },
             {
               "id": "168:306",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:2049",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:2049",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3840,7 +3840,7 @@
             },
             {
               "id": "168:311",
-              "text": "DDRmini / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3923,7 +3923,7 @@
             },
             {
               "id": "168:325",
-              "name": "DDRmini / Concept Hi-Fi V2 / 110:1327",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1327",
               "w": 1440,
               "h": 1080,
               "type": "image",
@@ -3932,7 +3932,7 @@
             },
             {
               "id": "168:326",
-              "text": "DDRmini / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
               "size": 12,
               "link": null,
               "type": "text"
@@ -4022,7 +4022,7 @@
             },
             {
               "id": "168:339",
-              "text": "DDRmini / 量産開発の担当経験・制作プロセス",
+              "text": "ミニ筐体UI / 量産開発の担当経験・制作プロセス",
               "size": 12,
               "link": null,
               "type": "text"
@@ -4084,7 +4084,7 @@
             },
             {
               "id": "168:348",
-              "text": "DDRmini本体の雰囲気をもとに、製品らしさを伝えるパッケージをデザインしました。",
+              "text": "筐体本体の雰囲気をもとに、製品らしさを伝えるパッケージをデザインしました。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -4112,7 +4112,7 @@
             },
             {
               "id": "168:352",
-              "text": "DDRmini / 量産開発の担当経験・制作プロセス",
+              "text": "ミニ筐体UI / 量産開発の担当経験・制作プロセス",
               "size": 12,
               "link": null,
               "type": "text"
@@ -4153,7 +4153,7 @@
             },
             {
               "id": "168:358",
-              "text": "DDRminiの量産開発において、メニューUIのデザインを単独で担当し、画面構成からモーション制作、開発向けデータの作成まで一貫して対応しました。",
+              "text": "ミニ筐体の量産開発において、メニューUIのデザインを単独で担当し、画面構成からモーション制作、開発向けデータの作成まで一貫して対応しました。",
               "size": 20,
               "link": null,
               "type": "text"
@@ -4195,7 +4195,7 @@
             },
             {
               "id": "168:364",
-              "text": "DDRmini / 量産開発の担当経験・制作プロセス",
+              "text": "ミニ筐体UI / 量産開発の担当経験・制作プロセス",
               "size": 12,
               "link": null,
               "type": "text"
