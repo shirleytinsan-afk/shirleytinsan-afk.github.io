@@ -106,3 +106,19 @@
 @media (max-width: 600px) {
   .hero-phone { right: -6%; bottom: 1%; width: clamp(92px, 34%, 122px); border-width: 2px; border-radius: 10px; }
 }
+
+/* Keep the category line and the title on their intended lines. */
+.hero-grid > :first-child {
+  min-width: 0;
+  container-type: inline-size;
+}
+.hero h1 {
+  font-size: clamp(25px, 12cqi, 68px);
+  line-height: 1.18;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.hero h1::first-line {
+  font-size: .76em;
+  letter-spacing: -.02em;
+}
