@@ -96,15 +96,16 @@
   transform: none;
   object-fit: contain;
   object-position: center;
-  background: #fff;
-  border: 3px solid #697270;
-  border-radius: 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 @media (max-width: 900px) {
   .hero-phone { width: clamp(108px, 29%, 156px); }
 }
 @media (max-width: 600px) {
-  .hero-phone { right: -6%; bottom: 1%; width: clamp(92px, 34%, 122px); border-width: 2px; border-radius: 10px; }
+  .hero-phone { right: -6%; bottom: 1%; width: clamp(92px, 34%, 122px); }
 }
 
 /* Keep the category line and the title on their intended lines. */
@@ -121,4 +122,29 @@
 .hero h1::first-line {
   font-size: .76em;
   letter-spacing: -.02em;
+}
+
+/* Match the rounded edges already drawn into the phone screenshot. */
+.hero-phone,
+.phone-card .card-art > img,
+.case-main-visual img[src$="/renraku-0.png"],
+#large-image[src$="/renraku-0.png"] {
+  clip-path: inset(0 round 6% / 2.76%);
+}
+.hero-phone {
+  width: clamp(124px, 28%, 172px);
+  right: 0;
+  bottom: 0;
+}
+.case-main-visual img[src$="/renraku-0.png"] {
+  width: auto;
+  height: clamp(300px, 35vw, 440px);
+  margin-inline: auto;
+}
+@media (max-width: 900px) {
+  .hero-phone { width: clamp(98px, 25%, 140px); }
+}
+@media (max-width: 600px) {
+  .hero-phone { right: -3%; bottom: 1%; width: clamp(88px, 34%, 118px); }
+  .case-main-visual img[src$="/renraku-0.png"] { height: 300px; }
 }
