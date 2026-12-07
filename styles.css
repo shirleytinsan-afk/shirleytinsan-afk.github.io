@@ -46,3 +46,42 @@
 .portfolio-grid .card-arrow{width:32px;height:32px;bottom:10px;right:10px;font-size:20px}
 @media(max-width:900px){.portfolio-grid .card-art{height:auto;padding:20px}.portfolio-grid .phone-card .card-art{gap:14px}.portfolio-grid .phone-card .card-art>img{height:100%;max-width:45%}}
 @media(max-width:600px){.portfolio-grid .card-art{height:auto;padding:22px}.portfolio-grid .phone-card .card-art>img{height:100%}}
+
+/* Case summaries, object relationships, and UI evidence */
+.case-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: 38px 0;
+}
+.case-overview h1 { font-size: clamp(34px, 5vw, 64px); line-height: 1.22; overflow-wrap: anywhere; }
+.case-overview .case-summary { font-size: 17px; line-height: 1.8; }
+.case-facts { margin: 18px 0 0; display: grid; gap: 10px; font-size: 14px; line-height: 1.6; }
+.case-facts dt { font-weight: 700; }
+.case-facts dd { margin: 1px 0 0; }
+.case-overview .pill { margin-top: 20px; }
+.case-main-visual figure { margin: 0 auto; }
+.case-main-visual .image-trigger img { max-height: 430px; width: 100%; object-fit: contain; }
+.card-disclosure { display: block; }
+.about-work-links { display: flex; flex-wrap: wrap; gap: .4em; }
+.object-model, .case-image-pair, .figure-focus { width: 100%; max-width: 1000px; margin: 24px auto; }
+.object-model { padding: 20px; background: #eaf0dd; border-radius: 14px; }
+.object-model ol { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding: 0; margin: 12px 0 0; list-style: none; }
+.object-model li { display:grid; align-content:start; gap: 6px; padding: 12px; background: #fafaf5; border-radius: 8px; font-size: 14px; line-height: 1.65; }
+.case-image-pair, .figure-focus { display: grid; gap: 18px; align-items: start; }
+.case-image-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.figure-focus { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.case-image-pair figure, .figure-focus figure { margin: 0 auto; width: 100%; }
+.case-image-pair figcaption, .figure-focus figcaption { margin: 8px 0; font-size: 13px; font-weight: 650; }
+.case-image-pair .image-trigger img { max-height: 570px; object-fit: contain; }
+.focus-window { position: relative; display: block; overflow: hidden; width: 100%; aspect-ratio: var(--crop-ratio); padding: 0; border: 1px solid var(--line); border-radius: 8px; cursor: zoom-in; }
+.focus-window img { display: block; position: absolute; max-width: none; width: var(--crop-width); height: auto; left: var(--crop-x); top: var(--crop-y); }
+@media (max-width: 680px) {
+  .case-overview, .object-model ol, .case-image-pair, .figure-focus { grid-template-columns: minmax(0, 1fr); }
+  .case-overview { gap: 18px; padding: 25px 0; }
+  .case-overview h1 { font-size: 34px; margin: 10px 0; }
+  .case-overview .case-summary { font-size: 15px; }
+  .case-main-visual .image-trigger img { max-height: 300px; }
+  .case-image-pair .image-trigger img { max-height: 460px; }
+}
