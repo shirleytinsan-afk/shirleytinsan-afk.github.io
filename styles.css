@@ -85,3 +85,24 @@
   .case-main-visual .image-trigger img { max-height: 300px; }
   .case-image-pair .image-trigger img { max-height: 460px; }
 }
+
+/* Keep the entire mobile UI visible in the home hero. */
+.hero-phone {
+  right: 0;
+  bottom: -3%;
+  width: clamp(140px, 32%, 196px);
+  height: auto;
+  aspect-ratio: 402 / 874;
+  transform: none;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+  border: 3px solid #697270;
+  border-radius: 14px;
+}
+@media (max-width: 900px) {
+  .hero-phone { width: clamp(108px, 29%, 156px); }
+}
+@media (max-width: 600px) {
+  .hero-phone { right: -6%; bottom: 1%; width: clamp(92px, 34%, 122px); border-width: 2px; border-radius: 10px; }
+}
