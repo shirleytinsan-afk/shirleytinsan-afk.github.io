@@ -622,14 +622,14 @@
                   "items": [
                     {
                       "type": "image",
-                      "src": "assets/renraku-medication-record.png",
+                      "src": "renraku-medication-record.png",
                       "w": 372,
                       "h": 811,
                       "alt": "保育士｜ゆうきさんの一部服用を2 mLで記録"
                     },
                     {
                       "type": "image",
-                      "src": "assets/renraku-medication-parent.png",
+                      "src": "renraku-medication-parent.png",
                       "w": 372,
                       "h": 811,
                       "alt": "保護者向け改善案｜依頼量5 mLと実際の服用量2 mLを表示"
