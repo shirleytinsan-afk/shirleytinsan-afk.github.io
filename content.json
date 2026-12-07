@@ -618,12 +618,28 @@
                   "src": "assets/renraku-case-3258-10588-full.png"
                 },
                 {
-                  "type": "image",
-                  "id": "3262:11930",
-                  "w": 1840,
-                  "h": 1008,
-                  "alt": "QA修正・服薬結果と確認状態",
-                  "src": "assets/renraku-case-3262-11930-full.png"
+                  "type": "image-pair",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/renraku-medication-record.png",
+                      "w": 372,
+                      "h": 811,
+                      "alt": "保育士｜ゆうきさんの一部服用を2 mLで記録"
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/renraku-medication-parent.png",
+                      "w": 372,
+                      "h": 811,
+                      "alt": "保護者向け改善案｜依頼量5 mLと実際の服用量2 mLを表示"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "size": 14,
+                  "text": "画面例では、園は一部服用として2 mLを記録し、保護者は依頼量と実際に服用した量を報告で確認します。「保護者確認待ち」は報告の確認状況です。"
                 }
               ],
               "collapsed": true
