@@ -2863,11 +2863,11 @@
       ]
     },
     {
-      "id": "ddrmini",
+      "id": "mini-arcade",
       "title": "ミニ筐体UI｜画面設計・モーションデザイン",
       "category": "実務 · DEVICE UI & MOTION",
       "group": "Professional work",
-      "summary": "小さな画面と物理ボタンで操作する、ゲーム機のメニューを設計しました。",
+      "summary": "小型画面と物理ボタンで操作する筐体向けに、いま選んでいる項目と、ボタンを押した後の変化が分かるメニューを設計しました。",
       "role": "量産版のメニューUI・画面遷移・モーション・開発用データ",
       "cover": "assets/168-175.png",
       "color": "#ded5ea",
@@ -2875,17 +2875,17 @@
         {
           "label": "Main flow",
           "description": "メインフロー",
-          "url": "/prototypes/index.html?app=ddr&start=27%3A36"
+          "url": "/prototypes/index.html?app=mini-arcade&start=27%3A36"
         },
         {
           "label": "Save data",
           "description": "セーブデータの削除",
-          "url": "/prototypes/index.html?app=ddr&start=27%3A354"
+          "url": "/prototypes/index.html?app=mini-arcade&start=27%3A354"
         },
         {
           "label": "Pause",
           "description": "ポーズ・セーブ・ロード",
-          "url": "/prototypes/index.html?app=ddr&start=27%3A294"
+          "url": "/prototypes/index.html?app=mini-arcade&start=27%3A294"
         }
       ],
       "sections": [
@@ -2895,7 +2895,7 @@
           "blocks": [
             {
               "id": "168:178",
-              "text": "02 / 13 · ROLE & DESIGN DISCLOSURE",
+              "text": "ROLE & DESIGN DISCLOSURE",
               "size": 12,
               "link": null,
               "type": "text"
@@ -2909,7 +2909,7 @@
             },
             {
               "id": "168:180",
-              "text": "量産版ではメニューUIを担当しました。このページの画像と操作デモは、設計経験をもとに個人で作り直したコンセプト版です。",
+              "text": "量産版のメニューUIを担当しました。掲載画像と操作デモは、設計経験をもとに個人で再構成したコンセプト版です。製品名と企業名は掲載していません。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -2979,7 +2979,7 @@
             },
             {
               "id": "168:190",
-              "text": "画面とボタンの仕様に合わせて操作を設計。掲載UIの1440 × 1080はコンセプトの制作サイズであり、実機の解像度を示すものではありません。",
+              "text": "小さな画面を見ながら、物理ボタンだけで選択・決定・戻るを操作する前提です。掲載画面の1440 × 1080はコンセプト版の制作サイズです。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -2994,104 +2994,12 @@
           ]
         },
         {
-          "id": "168:192",
-          "title": "タイトル選択・設定・ポーズの画面遷移",
-          "blocks": [
-            {
-              "id": "168:193",
-              "text": "03 / 13 · INTERACTION STRUCTURE",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:194",
-              "text": "タイトル選択・設定・ポーズの画面遷移",
-              "size": 36,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:195",
-              "text": "設計アプローチ / タイトル選択・設定・プレイ中の操作を整理",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:198",
-              "text": "01  起動・タイトル選択",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:199",
-              "text": "3つのタイトルと本体設定を、左右キーで切り替えて選択。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:200",
-              "text": "02  ゲームメニュー・設定",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:201",
-              "text": "開始、ゲーム設定、セーブデータの入口を集約。ゲームごとの設定と本体設定を分ける。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:202",
-              "text": "03  ポーズ・操作の分岐",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:203",
-              "text": "ポーズメニューには、再開、セーブ、ロード、リセット、タイトル選択への復帰を用意。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:204",
-              "text": "掲載画面：個人コンセプトUI / ポーズメニュー",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:205",
-              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1492",
-              "w": 1440,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/168-205.png",
-              "alt": "画面遷移から操作の全体像を整理"
-            },
-            {
-              "id": "168:206",
-              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            }
-          ]
-        },
-        {
           "id": "168:207",
           "title": "左右キーで選ぶタイトルメニュー",
           "blocks": [
             {
               "id": "168:208",
-              "text": "04 / 13 · FOCUS & NAVIGATION",
+              "text": "FOCUS & NAVIGATION",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3105,7 +3013,7 @@
             },
             {
               "id": "168:210",
-              "text": "個人コンセプトUI / MIX 01・02・03と本体設定をカードで表現",
+              "text": "小さな画面で、決定ボタンを押すと何が開くのかをすぐに判断できるよう、選択中のカードを中央に大きく置きました。両隣には次の候補が見える分だけ残しています。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3133,7 +3041,7 @@
             },
             {
               "id": "168:216",
-              "text": "左右に次の候補を表示。カードの配置とサイズで、選択中の項目との関係を伝える。",
+              "text": "左右の候補を小さく残すことで、現在の選択を見失わずに、次にどちらへ動くかを判断できます。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3147,7 +3055,7 @@
             },
             {
               "id": "168:218",
-              "text": "左右キーでカードを切り替え、決定ボタンで選択した項目へ進む。",
+              "text": "カードが切り替わっても、選択・戻る・決定の操作ガイドは画面下部の同じ位置に置きました。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3176,7 +3084,7 @@
           "blocks": [
             {
               "id": "168:222",
-              "text": "05 / 13 · MOTION DESIGN",
+              "text": "MOTION DESIGN",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3190,7 +3098,7 @@
             },
             {
               "id": "168:224",
-              "text": "量産開発でのモーション制作経験を、コンセプトUIの設計に反映",
+              "text": "左右キーを押した方向と、選択が移動した結果を動きで結びつける設計です。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3204,7 +3112,7 @@
             },
             {
               "id": "168:228",
-              "text": "左右キーを押すとカードが回転し、次の項目が中央に移動します。位置と大きさで、どの項目が選ばれたか分かるようにしました。",
+              "text": "左右キーを押すと隣のカードが中央へ移動し、正面を向いて大きくなります。切り替わった後も選択位置は中央に固定されるので、どの項目が決定対象かを位置と大きさで読み取れます。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3256,12 +3164,104 @@
           ]
         },
         {
+          "id": "168:192",
+          "title": "タイトル選択・設定・ポーズの画面遷移",
+          "blocks": [
+            {
+              "id": "168:193",
+              "text": "INTERACTION STRUCTURE",
+              "size": 12,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:194",
+              "text": "タイトル選択・設定・ポーズの画面遷移",
+              "size": 36,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:195",
+              "text": "画面の階層ごとに、操作がどこに効くかを分けました。本体設定はタイトル選択と同じ階層に置き、難易度は各タイトルの設定で変更します。",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:198",
+              "text": "01  起動・タイトル選択",
+              "size": 20,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:199",
+              "text": "3つのタイトルと本体設定を、左右キーで切り替えて選択。",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:200",
+              "text": "02  ゲームメニュー・設定",
+              "size": 20,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:201",
+              "text": "開始、ゲーム設定、セーブデータの入口を集約。ゲームごとの設定と本体設定を分ける。",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:202",
+              "text": "03  ポーズ・操作の分岐",
+              "size": 20,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:203",
+              "text": "ポーズメニューに再開・セーブ・ロード・リセット・タイトル選択への復帰をまとめました。リセットや終了では、戻り先と未保存の内容が失われることを確認画面で示します。",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:204",
+              "text": "掲載画面：個人コンセプトUI / ポーズメニュー",
+              "size": 12,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "168:205",
+              "name": "ミニ筐体UI / Concept Hi-Fi V2 / 110:1492",
+              "w": 1440,
+              "h": 1080,
+              "type": "image",
+              "src": "assets/168-205.png",
+              "alt": "画面遷移から操作の全体像を整理"
+            },
+            {
+              "id": "168:206",
+              "text": "ミニ筐体UI / 掲載UI：個人コンセプトデザイン（量産版とは異なります）",
+              "size": 12,
+              "link": null,
+              "type": "text"
+            }
+          ]
+        },
+        {
           "id": "168:312",
           "title": "開発用に渡した画面・素材・動きの資料",
           "blocks": [
             {
               "id": "168:313",
-              "text": "10 / 13 · DESIGN HANDOFF",
+              "text": "DESIGN HANDOFF",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3353,7 +3353,7 @@
           "blocks": [
             {
               "id": "168:354",
-              "text": "13 / 13 · OUTCOME",
+              "text": "OUTCOME",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3383,27 +3383,6 @@
               "id": "168:358",
               "text": "担当範囲は画面構成からモーション制作、開発向けデータの作成までです。",
               "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:359",
-              "text": "公式製品サイト\nwww.zuiki.co.jp/DDRmini/",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:360",
-              "text": "公開資料",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "168:361",
-              "text": "製品仕様は公式サイトで確認できます。",
-              "size": 16,
               "link": null,
               "type": "text"
             },
@@ -3456,6 +3435,11 @@
               "type": "text"
             },
             {
+              "type": "text",
+              "size": 16,
+              "text": "操作例では、左右キーで選択が中央に移ること、セーブデータ削除の確認で「いいえ」が選ばれていることを確認できます。実機での読みやすさや誤操作の頻度は、このデモでは測定していません。"
+            },
+            {
               "id": "186:166",
               "text": "メインフローを試す ↗",
               "size": 20,
@@ -3487,7 +3471,7 @@
           "blocks": [
             {
               "id": "168:236",
-              "text": "06 / 13 · SYSTEM SETTINGS",
+              "text": "SYSTEM SETTINGS",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3568,7 +3552,7 @@
           "blocks": [
             {
               "id": "168:251",
-              "text": "07 / 13 · GAME SETTINGS / DIFFICULTY",
+              "text": "GAME SETTINGS / DIFFICULTY",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3649,7 +3633,7 @@
           "blocks": [
             {
               "id": "168:266",
-              "text": "08 / 13 · SAVE DATA / DELETE",
+              "text": "SAVE DATA / DELETE",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3769,7 +3753,7 @@
             },
             {
               "id": "168:289",
-              "text": "削除前後でスロットの位置を保ち、サムネイルの有無で結果を示します。確認ダイアログを挟むことで、削除するかどうかを選び直せる構成です。",
+              "text": "削除の確認では、最初の選択を「いいえ」にしました。削除後も同じ位置のスロットを残し、サムネイルが消えることで、どのデータが削除されたかを確認できます。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3790,7 +3774,7 @@
           "blocks": [
             {
               "id": "168:292",
-              "text": "09 / 13 · STATES & FEEDBACK",
+              "text": "STATES & FEEDBACK",
               "size": 12,
               "link": null,
               "type": "text"
@@ -3897,18 +3881,18 @@
         },
         {
           "id": "168:327",
-          "title": "Mini版の取扱説明書",
+          "title": "ミニ筐体版の取扱説明書",
           "blocks": [
             {
               "id": "168:328",
-              "text": "11 / 13 · INFORMATION DESIGN",
+              "text": "INFORMATION DESIGN",
               "size": 12,
               "link": null,
               "type": "text"
             },
             {
               "id": "168:329",
-              "text": "Mini版の取扱説明書",
+              "text": "ミニ筐体版の取扱説明書",
               "size": 36,
               "link": null,
               "type": "text"
@@ -3929,7 +3913,7 @@
             },
             {
               "id": "168:332",
-              "text": "旧製品の説明書を参考に、Mini版の機能・操作方法に合わせて内容を更新し、取扱説明書をデザイン。",
+              "text": "旧製品の説明書を参考に、ミニ筐体版の機能・操作方法に合わせて内容を更新し、取扱説明書をデザイン。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3943,14 +3927,14 @@
             },
             {
               "id": "168:334",
-              "text": "旧製品の説明を、Mini版へ",
+              "text": "旧製品の説明を、ミニ筐体版へ",
               "size": 20,
               "link": null,
               "type": "text"
             },
             {
               "id": "168:335",
-              "text": "変更したのは、Mini版で使う機能と操作に関する説明です。",
+              "text": "変更したのは、ミニ筐体版で使う機能と操作に関する説明です。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3992,7 +3976,7 @@
           "blocks": [
             {
               "id": "168:341",
-              "text": "12 / 13 · PACKAGE DESIGN",
+              "text": "PACKAGE DESIGN",
               "size": 12,
               "link": null,
               "type": "text"
