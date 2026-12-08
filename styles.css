@@ -160,16 +160,17 @@
   position: absolute;
   inset: 0 0 auto;
   height: 8.3%;
+  display: grid;
+  grid-template-columns: repeat(var(--screen-count), 21.85%);
+  column-gap: 3.48%;
+  justify-content: center;
+  align-items: end;
+  padding-bottom: .65cqi;
   border-radius: 8px 8px 0 0;
   background: #fbe2cf;
   pointer-events: none;
 }
 .screen-captions strong {
-  position: absolute;
-  top: 76%;
-  left: var(--screen-center);
-  width: 24%;
-  transform: translate(-50%, -50%);
   text-align: center;
   color: #65574f;
   font-size: 1.4cqi;
@@ -204,3 +205,22 @@
   margin-inline: 0;
 }
 #lightbox-screen:not(.screen-caption-image) { display: contents; }
+
+/* Center each standalone caption and phone in the same column. */
+.case-image-pair-captioned figure {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 5px;
+  justify-items: center;
+}
+.case-image-pair-captioned { row-gap: 5px; }
+.case-image-pair-captioned figcaption { margin: 0; }
+.case-image-pair-captioned .image-trigger img {
+  width: auto;
+  height: auto;
+  margin-inline: auto;
+}
+@media (max-width: 680px) {
+  .case-image-pair-captioned figure + figure { margin-top: 15px; }
+}
