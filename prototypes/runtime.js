@@ -1,6 +1,6 @@
 import { evaluateValue, executeActions } from './state.js';
 const params=new URLSearchParams(location.search),slug=params.get('app');
-const allowed=['cosmo-player','cosmo-staff','ddr','sstudio','renraku'];
+const allowed=['cosmo-player','cosmo-staff','mini-arcade','sstudio','renraku'];
 const stage=document.querySelector('#stage'),view=document.querySelector('#viewport'),status=document.querySelector('#status');
 let renderedScreen,zoomed=false,data,screens,variables={},current,entry,history=[],overlays=[],timers=[],activation=0,fired=new Set(),variants=new Map(),keyBindings=[],deadlines=new Map();
 const report=t=>{status.textContent=t;};
@@ -55,7 +55,7 @@ function style(el,n,s){
  const fontSize=typeof s.fs==='number'?s.fs:16;
  const sourceLineHeight=s.lh?.unit==='PIXELS'?s.lh.value:s.lh?.unit==='PERCENT'?fontSize*s.lh.value/100:fontSize*1.3;
  if(n[2]==='TEXT'&&!String(n[8]||'').includes('\n')&&n[6]<=sourceLineHeight+2){el.style.whiteSpace='nowrap';el.dataset.fitText='true';}
- if(s.bc&&slug==='ddr'){el.style.whiteSpace='nowrap';el.dataset.fitText='true';}
+ if(s.bc&&slug==='mini-arcade'){el.style.whiteSpace='nowrap';el.dataset.fitText='true';}
  if(s.e?.length){const blur=s.e.find(e=>e.type==='LAYER_BLUR');if(blur)el.style.filter='blur('+blur.radius+'px)';const sh=s.e.filter(e=>e.type==='DROP_SHADOW'||e.type==='INNER_SHADOW').map(e=>`${e.type==='INNER_SHADOW'?'inset ':''}${e.offset.x}px ${e.offset.y}px ${e.radius}px ${e.spread||0}px ${rgba(e.color)}`);if(sh.length){if(n[2]==='TEXT')el.style.textShadow=s.e.filter(e=>e.type==='DROP_SHADOW').map(e=>`${e.offset.x}px ${e.offset.y}px ${e.radius}px ${rgba(e.color)}`).join(',');else el.style.boxShadow=sh.join(',');}}
 }
 function bind(el,n,owner){for(const [i,r] of (n[9]||[]).entries()){
@@ -78,7 +78,7 @@ function renderScene(id,owner){const scene=screens.get(id);if(!scene){report('�
  for(const mask of data.masks||[]){const m=scene.nodes.find(n=>n[0]===mask.id),parent=elements.get(mask.parent),layer=elements.get(mask.id);if(m&&parent){parent.style.overflow='hidden';parent.style.borderRadius=m[2]==='ELLIPSE'?'50%':(data.styles[m[7]].r||0)+'px';if(layer)layer.style.visibility='hidden';}}
  for(const n of scene.nodes){const el=elements.get(n[0]);if(!owner&&variants.has(n[0])){const content=renderScene(variants.get(n[0]),n[0]);el.replaceChildren(content);}else bind(el,n,owner);}
  // Keep confirmation hover feedback local: replacing the scene on hover loses clicks.
- if(slug==='ddr'&&scene.nodes.some(n=>n[8]?.includes('セーブデータを削除'))){
+ if(slug==='mini-arcade'&&scene.nodes.some(n=>n[8]?.includes('セーブデータを削除'))){
   const labels=scene.nodes.filter(n=>n[8]==='はい'||n[8]==='いいえ');
   const choices=labels.map(n=>elements.get(n[1]));
   const selectedIndex=scene.name.includes('/ はい')?labels.findIndex(n=>n[8]==='はい'):labels.findIndex(n=>n[8]==='いいえ');
@@ -96,7 +96,7 @@ function renderScene(id,owner){const scene=screens.get(id);if(!scene){report('�
  }
  return wrapper;
 }
-function resize(){if(!current)return;const s=screens.get(current);const maxHeight=view.clientHeight;const fit=slug.startsWith('cosmo')||slug==='ddr'||(slug==='renraku'&&s.h<=1000);const scale=zoomed?1:Math.min(view.clientWidth/s.w,fit?maxHeight/s.h:1);stage.style.width=s.w+'px';stage.style.height=s.h+'px';stage.style.transform=`scale(${scale})`;document.querySelector('#sizer').style.width=s.w*scale+'px';document.querySelector('#sizer').style.height=s.h*scale+'px';}
+function resize(){if(!current)return;const s=screens.get(current);const maxHeight=view.clientHeight;const fit=slug.startsWith('cosmo')||slug==='mini-arcade'||(slug==='renraku'&&s.h<=1000);const scale=zoomed?1:Math.min(view.clientWidth/s.w,fit?maxHeight/s.h:1);stage.style.width=s.w+'px';stage.style.height=s.h+'px';stage.style.transform=`scale(${scale})`;document.querySelector('#sizer').style.width=s.w*scale+'px';document.querySelector('#sizer').style.height=s.h*scale+'px';}
 function render(){const savedScroll=new Map();const focusId=document.activeElement?.dataset?.node;if(renderedScreen===current)for(const el of stage.querySelectorAll('[data-node]'))if(el.scrollTop||el.scrollLeft)savedScroll.set(el.dataset.node,[el.scrollTop,el.scrollLeft]);renderedScreen=current;timers.forEach(clearTimeout);timers=[];keyBindings=[];stage.replaceChildren(renderScene(current));const s=screens.get(current);document.querySelector('#screen-name').textContent=s.name;document.querySelector('#screen-picker').value=entry;
  for(const o of overlays){const back=document.createElement('div');back.className='overlay-backdrop';back.style.width=s.w+'px';back.style.height=s.h+'px';back.onclick=()=>{overlays.pop();render();};stage.append(back);const el=renderScene(o.id),os=screens.get(o.id);el.style.left=Math.max(0,(s.w-os.w)/2)+'px';el.style.top=Math.max(0,(Math.min(s.h,view.clientHeight/(view.clientWidth/s.w))-os.h)/2)+'px';stage.append(el);}
  fitSingleLineText();
@@ -113,7 +113,7 @@ function act(actions,node){let changed=false;executeActions(actions,variables,{n
 function reset(){renderedScreen=undefined;variables=structuredClone(data.variables||{});current=entry;history=[];overlays=[];variants.clear();activation++;fired.clear();deadlines.clear();view.scrollTop=0;report('');render();}
 try{if(!allowed.includes(slug))throw Error('Unknown prototype');const response=await fetch(`${slug}.json`);if(!response.ok)throw Error('Missing data');data=await response.json();screens=new Map(data.screens.map(s=>[s.id,s]));entry=params.get('start')||data.start||data.screens[0].id;if(!screens.has(entry))throw Error('Missing starting screen');document.title=data.title||'Interactive prototype';
  const picker=document.querySelector('#screen-picker');for(const screen of data.entries||[]){const option=document.createElement('option');option.value=screen.id;option.textContent=screen.label;picker.append(option);}picker.onchange=()=>{entry=picker.value;reset();};
- const controls=slug==='cosmo-player'?[[67,'コイン'],[32,'決定'],[37,'←'],[39,'→'],[38,'↑'],[40,'↓']]:slug==='cosmo-staff'?[[38,'↑'],[40,'↓'],[37,'−'],[39,'＋'],[13,'決定'],[27,'戻る']]:slug==='ddr'?[[37,'←'],[39,'→'],[38,'↑'],[40,'↓'],[13,'決定'],[27,'戻る']]:[];for(const [code,label] of controls){const button=document.createElement('button');button.textContent=label;button.onclick=()=>dispatchKey(code);document.querySelector('#virtual-keys').append(button);}reset();}catch(e){report('プロトタイプを読み込めませんでした。ページを再読み込みしてください。');console.error(e);}
+ const controls=slug==='cosmo-player'?[[67,'コイン'],[32,'決定'],[37,'←'],[39,'→'],[38,'↑'],[40,'↓']]:slug==='cosmo-staff'?[[38,'↑'],[40,'↓'],[37,'−'],[39,'＋'],[13,'決定'],[27,'戻る']]:slug==='mini-arcade'?[[37,'←'],[39,'→'],[38,'↑'],[40,'↓'],[13,'決定'],[27,'戻る']]:[];for(const [code,label] of controls){const button=document.createElement('button');button.textContent=label;button.onclick=()=>dispatchKey(code);document.querySelector('#virtual-keys').append(button);}reset();}catch(e){report('プロトタイプを読み込めませんでした。ページを再読み込みしてください。');console.error(e);}
 new ResizeObserver(resize).observe(view);document.querySelector('#reset').onclick=reset;document.querySelector('#back').onclick=()=>act([{type:'BACK'}]);document.querySelector('#hints').onclick=()=>stage.classList.toggle('show-hints');document.querySelector('#expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 window.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.target.closest('#controls,#play-controls')&&!(slug==='cosmo-player'&&[32,37,38,39,40,67].includes(e.keyCode)))return;const matches=keyBindings.filter(b=>b.codes?.includes(e.keyCode)&&b.el.getClientRects().length);if(matches.length){e.preventDefault();matches[matches.length-1].run();}else if(e.key==='Escape'&&overlays.length){e.preventDefault();act([{type:'CLOSE'}]);}});
 
