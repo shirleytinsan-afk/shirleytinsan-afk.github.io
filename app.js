@@ -3,7 +3,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const text = s => esc(s).replace(/\n/g,'<br>');
 const url = value => { try {const u=new URL(value,location.origin);return ['https:','http:','mailto:'].includes(u.protocol)?u.href:'#';}catch{return '#';} };
 let content;
-try { const r=await fetch('/content.json?v=portfolio-case-copy-20261208');if(!r.ok)throw new Error();content=await r.json();content.projects=content.projects.filter(p=>p.id!=='zuiki');render(); }
+try { const r=await fetch('/content.json?v=portfolio-sstudio-work-20261208');if(!r.ok)throw new Error();content=await r.json();content.projects=content.projects.filter(p=>p.id!=='zuiki');render(); }
 catch {main.innerHTML='<div class="container error"><h1>読み込みできませんでした</h1><p>ページを再読み込みしてください。</p><button onclick="location.reload()">再読み込み</button></div>';}
 
 function card(p,i){return `<a class="project-card ${p.id==='renraku'?'phone-card':''}" href="${p.external?esc(url(p.external)):'/?project='+p.id}" ${p.external?'target="_blank" rel="noopener noreferrer"':''}><div class="card-art" style="--card-bg:${esc(p.color)}"><span class="project-index">0${i+1}</span><img src="/${esc(p.cover)}" alt="${esc(p.title)}のUI画面" loading="lazy" width="1440" height="1080">${p.id==='renraku'?'<img class="second-phone" src="/assets/renraku-1.png" alt="連絡帳の送信確認画面" loading="lazy">':''}<span class="card-arrow" aria-hidden="true">↗</span></div><p class="eyebrow">${esc(p.category)}</p><h3>${esc(p.title)}</h3><p>${text(p.summary)}</p><small>担当｜${esc(p.role)}</small>${p.id==='ddrmini'?'<small class="card-disclosure">掲載画面は個人コンセプト版</small>':''}<span class="card-link">${p.external?'ケーススタディを見る →':'ケーススタディを見る →'}</span></a>`;}
