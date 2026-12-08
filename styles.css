@@ -274,3 +274,13 @@
     margin-top: 16px;
   }
 }
+
+/* Keep tall desktop screenshots readable by fitting their width and scrolling vertically. */
+body:has(#section-sstudio-handoff) #lightbox .lightbox-body {
+  display: block;
+}
+body:has(#section-sstudio-handoff) #lightbox #large-image {
+  max-height: none;
+  height: auto;
+  margin-inline: auto;
+}
