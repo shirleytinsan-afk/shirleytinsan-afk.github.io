@@ -252,3 +252,25 @@
   background: #e1eee3;
   color: #274635;
 }
+
+#section-sstudio-handoff .case-image-pair {
+  row-gap: 8px;
+}
+#section-sstudio-handoff .case-image-pair > figure {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  margin: 0 auto;
+}
+#section-sstudio-handoff .case-image-pair .image-trigger {
+  align-self: end;
+}
+#section-sstudio-handoff .case-image-pair figcaption {
+  margin: 0;
+  text-align: center;
+}
+@media (max-width: 680px) {
+  #section-sstudio-handoff .case-image-pair > figure + figure {
+    margin-top: 16px;
+  }
+}
