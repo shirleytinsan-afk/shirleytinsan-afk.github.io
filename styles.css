@@ -166,13 +166,14 @@
 }
 .screen-captions strong {
   position: absolute;
-  top: 50%;
+  top: 76%;
   left: var(--screen-center);
   width: 24%;
   transform: translate(-50%, -50%);
   text-align: center;
-  color: #2d2722;
-  font-size: 1.45cqi;
+  color: #65574f;
+  font-size: 1.4cqi;
+  font-weight: 500;
   line-height: 1.25;
 }
 .case-image-pair-captioned figure {
@@ -182,7 +183,10 @@
 .case-image-pair-captioned figcaption {
   order: -1;
   text-align: center;
-  min-height: 2.8em;
+  margin: 0 0 5px;
+  color: #65574f;
+  font-weight: 500;
+  line-height: 1.45;
 }
 #lightbox-screen.screen-caption-image {
   flex: none;
