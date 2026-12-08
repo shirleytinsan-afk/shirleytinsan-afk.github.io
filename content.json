@@ -2864,7 +2864,7 @@
     },
     {
       "id": "mini-arcade",
-      "title": "ミニ筐体UI｜画面設計・モーションデザイン",
+      "title": "ミニ筐体UI",
       "category": "実務 · DEVICE UI & MOTION",
       "group": "Professional work",
       "summary": "小型画面と物理ボタンで操作する筐体向けに、いま選んでいる項目と、ボタンを押した後の変化が分かるメニューを設計しました。",
