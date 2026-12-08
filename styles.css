@@ -148,3 +148,55 @@
   .hero-phone { right: -3%; bottom: 1%; width: clamp(88px, 34%, 118px); }
   .case-main-visual img[src$="/renraku-0.png"] { height: 300px; }
 }
+
+.screen-caption-image {
+  position: relative;
+  container-type: inline-size;
+}
+.screen-caption-image > img {
+  clip-path: inset(8.3% 0 0);
+}
+.screen-captions {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8.3%;
+  border-radius: 8px 8px 0 0;
+  background: #fbe2cf;
+  pointer-events: none;
+}
+.screen-captions strong {
+  position: absolute;
+  top: 50%;
+  left: var(--screen-center);
+  width: 24%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #2d2722;
+  font-size: 1.45cqi;
+  line-height: 1.25;
+}
+.case-image-pair-captioned figure {
+  display: flex;
+  flex-direction: column;
+}
+.case-image-pair-captioned figcaption {
+  order: -1;
+  text-align: center;
+  min-height: 2.8em;
+}
+#lightbox-screen.screen-caption-image {
+  flex: none;
+  width: min(100%, calc((100dvh - 160px) * 1.8254));
+  margin-inline: auto;
+}
+#lightbox-screen.screen-caption-image img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+.actual-size #lightbox-screen.screen-caption-image {
+  width: 1840px;
+  margin-inline: 0;
+}
+#lightbox-screen:not(.screen-caption-image) { display: contents; }

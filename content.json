@@ -233,7 +233,8 @@
                   "h": 918,
                   "alt": "保護者向け改善案｜送信時点の共有内容"
                 }
-              ]
+              ],
+              "captionPosition": "top"
             },
             {
               "type": "text",
@@ -276,7 +277,11 @@
               "w": 1840,
               "h": 1008,
               "alt": "健康・受診・服薬依頼 — 症状の記録",
-              "src": "assets/renraku-case-2837-1217-full.png"
+              "src": "assets/renraku-case-2837-1217-full.png",
+              "screenCaptions": [
+                "気づいた症状を記録",
+                "日付をまたぐ経過を確認"
+              ]
             }
           ]
         },
@@ -314,7 +319,12 @@
               "w": 1840,
               "h": 1008,
               "alt": "受診記録と共有",
-              "src": "assets/renraku-case-2837-1226-full.png"
+              "src": "assets/renraku-case-2837-1226-full.png",
+              "screenCaptions": [
+                "受診内容と指示を振り返る",
+                "共有内容と宛先を確認",
+                "登園前に送信内容を確認"
+              ]
             }
           ]
         },
@@ -352,7 +362,12 @@
               "w": 1840,
               "h": 1008,
               "alt": "保育士・確認と対応",
-              "src": "assets/renraku-case-2837-1237-full.png"
+              "src": "assets/renraku-case-2837-1237-full.png",
+              "screenCaptions": [
+                "園児ごとの連絡を確認",
+                "園での様子を記録",
+                "保護者へ報告を返す"
+              ]
             }
           ]
         },
@@ -543,7 +558,12 @@
                   "w": 1840,
                   "h": 1008,
                   "alt": "保護者・朝の連絡と共有",
-                  "src": "assets/renraku-case-3247-6740-full.png"
+                  "src": "assets/renraku-case-3247-6740-full.png",
+                  "screenCaptions": [
+                    "朝の状態・送迎予定を入力",
+                    "送信する内容を確認",
+                    "共有後の状況を確認"
+                  ]
                 }
               ],
               "collapsed": true
@@ -576,7 +596,11 @@
                   "w": 1840,
                   "h": 1008,
                   "alt": "服薬依頼と実施前の確認",
-                  "src": "assets/renraku-case-2837-1248-full.png"
+                  "src": "assets/renraku-case-2837-1248-full.png",
+                  "screenCaptions": [
+                    "保護者が服薬依頼を作成",
+                    "園で実施前に内容を確認"
+                  ]
                 }
               ],
               "collapsed": true
@@ -615,7 +639,12 @@
                   "w": 1840,
                   "h": 1008,
                   "alt": "QA修正・服薬結果と確認状態",
-                  "src": "assets/renraku-case-3258-10588-full.png"
+                  "src": "assets/renraku-case-3258-10588-full.png",
+                  "screenCaptions": [
+                    "事前確認後に結果を選択",
+                    "一部服用の量と記録者を残す",
+                    "中止を完了と区別"
+                  ]
                 },
                 {
                   "type": "image-pair",
@@ -634,7 +663,8 @@
                       "h": 811,
                       "alt": "保護者向け改善案｜依頼量5 mLと実際の服用量2 mLを表示"
                     }
-                  ]
+                  ],
+                  "captionPosition": "top"
                 },
                 {
                   "type": "text",
@@ -678,7 +708,11 @@
                   "w": 1840,
                   "h": 1008,
                   "alt": "予防接種の記録",
-                  "src": "assets/renraku-case-3247-7823-full.png"
+                  "src": "assets/renraku-case-3247-7823-full.png",
+                  "screenCaptions": [
+                    "接種状況と予定を確認",
+                    "接種した内容を記録"
+                  ]
                 }
               ],
               "collapsed": true
@@ -717,7 +751,12 @@
                   "w": 1840,
                   "h": 1008,
                   "alt": "日常の育児記録",
-                  "src": "assets/renraku-case-3258-8574-full.png"
+                  "src": "assets/renraku-case-3258-8574-full.png",
+                  "screenCaptions": [
+                    "今日の記録を確認",
+                    "一週間を比較",
+                    "変化をグラフで見る"
+                  ]
                 }
               ],
               "collapsed": true
@@ -756,7 +795,12 @@
                   "w": 1840,
                   "h": 1008,
                   "alt": "成長・思い出",
-                  "src": "assets/renraku-case-3247-7397-full.png"
+                  "src": "assets/renraku-case-3247-7397-full.png",
+                  "screenCaptions": [
+                    "できたことを振り返る",
+                    "身長・体重の変化を見る",
+                    "写真で思い出を残す"
+                  ]
                 }
               ],
               "collapsed": true
@@ -795,7 +839,12 @@
                   "w": 1840,
                   "h": 1008,
                   "alt": "家族・予定・設定",
-                  "src": "assets/renraku-case-3258-9142-full.png"
+                  "src": "assets/renraku-case-3258-9142-full.png",
+                  "screenCaptions": [
+                    "家族の予定を見渡す",
+                    "閲覧・編集の範囲を設定",
+                    "通知の種類と時間を設定"
+                  ]
                 }
               ],
               "collapsed": true
@@ -834,7 +883,12 @@
                   "w": 1840,
                   "h": 1008,
                   "alt": "アカウント・はじめての利用",
-                  "src": "assets/renraku-case-3258-9550-full.png"
+                  "src": "assets/renraku-case-3258-9550-full.png",
+                  "screenCaptions": [
+                    "保護者のアカウントを作成",
+                    "子どもを登録",
+                    "招待内容を確認して園と連携"
+                  ]
                 }
               ],
               "collapsed": true
@@ -873,7 +927,12 @@
                   "w": 1840,
                   "h": 1008,
                   "alt": "完了・エラー・操作状態",
-                  "src": "assets/renraku-case-3258-10329-full.png"
+                  "src": "assets/renraku-case-3258-10329-full.png",
+                  "screenCaptions": [
+                    "保存後の次の行動",
+                    "未送信を伝え、再送へ",
+                    "入力内容を残して再保存へ"
+                  ]
                 }
               ],
               "collapsed": true
