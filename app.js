@@ -3,7 +3,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const text = s => esc(s).replace(/\n/g,'<br>');
 const url = value => { try {const u=new URL(value,location.origin);return ['https:','http:','mailto:'].includes(u.protocol)?u.href:'#';}catch{return '#';} };
 let content;
-try { const r=await fetch('/content.json?v=portfolio-sstudio-client-review-20261208');if(!r.ok)throw new Error();content=await r.json();content.projects=content.projects.filter(p=>p.id!=='zuiki');render(); }
+try { const r=await fetch('/content.json?v=portfolio-sstudio-audit-20261208');if(!r.ok)throw new Error();content=await r.json();content.projects=content.projects.filter(p=>p.id!=='zuiki');render(); }
 catch {main.innerHTML='<div class="container error"><h1>読み込みできませんでした</h1><p>ページを再読み込みしてください。</p><button onclick="location.reload()">再読み込み</button></div>';}
 
 function card(p,i){return `<a class="project-card ${p.id==='renraku'?'phone-card':''}" href="${p.external?esc(url(p.external)):'/?project='+p.id}" ${p.external?'target="_blank" rel="noopener noreferrer"':''}><div class="card-art" style="--card-bg:${esc(p.color)}"><span class="project-index">0${i+1}</span><img src="/${esc(p.cover)}" alt="${esc(p.title)}のUI画面" loading="lazy" width="1440" height="1080">${p.id==='renraku'?'<img class="second-phone" src="/assets/renraku-1.png" alt="連絡帳の送信確認画面" loading="lazy">':''}<span class="card-arrow" aria-hidden="true">↗</span></div><p class="eyebrow">${esc(p.category)}</p><h3>${esc(p.title)}</h3><p>${text(p.summary)}</p><small>担当｜${esc(p.role)}</small>${p.id==='ddrmini'?'<small class="card-disclosure">掲載画面は個人コンセプト版</small>':''}<span class="card-link">${p.external?'ケーススタディを見る →':'ケーススタディを見る →'}</span></a>`;}
@@ -29,8 +29,8 @@ function figure(b, caption=false, position){
  const ratio=(b.w*w)/(b.h*h);
  return `<div class="figure-focus">${full}<figure><figcaption>拡大｜${esc(b.focus.label)}</figcaption><button class="focus-window" style="--crop-ratio:${ratio};--crop-width:${100/w}%;--crop-x:${-100*x/w}%;--crop-y:${-100*y/h}%" data-image="/${esc(b.src)}" data-caption="${esc(b.alt)}" aria-label="${esc(b.alt)}の全体を開く"><img src="/${esc(b.src)}" alt="${esc(b.focus.label)}" loading="lazy"></button></figure></div>`;
 }
-function action({label,index}){
- return `<a class="pill dark" href="#prototype" data-prototype-link="${index}">${esc(label)} ↘</a>`;
+function action({label,index,start}){
+ return `<a class="pill dark" href="#prototype" data-prototype-link="${index}" ${start?'data-prototype-start="'+esc(start)+'"':''}>${esc(label)} ↘</a>`;
 }
 function overview(p){
  const o=p.overview;
@@ -38,6 +38,7 @@ function overview(p){
 }
 
 function block(b){
+ if(b.type==='report-comparison')return `<div class="report-comparison" data-report-comparison><div class="report-actions"><button type="button" class="pill dark" data-report-toggle aria-controls="report-before report-after">最新の記録を反映</button><p role="status" class="report-status">反映前 · 今週の完了 5件</p></div><div id="report-before">${figure(b.items[0],true)}</div><div id="report-after" hidden>${figure(b.items[1],true)}</div></div>`;
  if(b.type==='confirmation-states')return `<div class="confirmation-states" aria-label="保育士向けの確認ボタンの表示例"><div><small>操作前</small><strong>確認する</strong></div><div><small>操作後</small><strong>✓ 確認済み</strong></div></div>`;
  if(!b.text?.trim()&&!['image','image-pair','object-model'].includes(b.type))return '';
  if(b.type==='image')return figure(b);
@@ -70,7 +71,7 @@ function revealSection(id){
  target.scrollIntoView();
 }
 function detail(p){return `<div class="container case-page" id="top"><div class="case-topline"><a href="/#works">← 制作実績</a><span>${esc(p.title)} / CASE STUDY</span></div>${overview(p)}<details class="contents"><summary>目次 <span>${p.sections.length} SECTIONS ${p.prototypes?.length?'＋ PROTOTYPE':''}</span></summary><ol>${p.sections.map(s=>`<li><a href="#section-${s.id.replace(':','-')}">${esc(s.title)}</a></li>`).join('')}${p.prototypes?.length&&!p.sections.some(s=>s.prototypeAfter)?'<li><a href="#prototype">インタラクティブプロトタイプ</a></li>':''}</ol></details>${p.sections.map((s,i)=>caseSection(s,p,i===0)+(s.prototypeAfter?prototype(p):'')).join('')}${p.sections.some(s=>s.prototypeAfter)?'':prototype(p)}<div class="case-end"><a class="pill dark" href="/#works">すべての制作実績へ ←</a><p>次のプロジェクト</p><div class="next-projects">${content.projects.filter(x=>x.id!==p.id&&!x.external).map(x=>`<a href="/?project=${x.id}">${esc(x.title)} ↗</a>`).join('')}</div></div></div>`;}
-function render(){const id=new URLSearchParams(location.search).get('project');const p=content.projects.find(p=>p.id===id&&p.sections);main.innerHTML=id&&!p?'<section class="container error"><h1>ページが見つかりません</h1><a href="/">制作実績へ戻る</a></section>':p?detail(p):home();document.title=p?`${p.title} — Shirley Tin`:'Shirley Tin — Design Portfolio';if(p?.prototypes?.length)wirePrototype(p);wireImages();wireContact();document.querySelectorAll('.contents a[href^="#section-"]').forEach(a=>a.addEventListener('click',()=>{revealSection(a.hash.slice(1));}));if(location.hash)setTimeout(()=>revealSection(decodeURIComponent(location.hash.slice(1))),50);}
+function render(){const id=new URLSearchParams(location.search).get('project');const p=content.projects.find(p=>p.id===id&&p.sections);main.innerHTML=id&&!p?'<section class="container error"><h1>ページが見つかりません</h1><a href="/">制作実績へ戻る</a></section>':p?detail(p):home();document.title=p?`${p.title} — Shirley Tin`:'Shirley Tin — Design Portfolio';if(p?.prototypes?.length)wirePrototype(p);wireImages();wireContact();wireReportComparison();document.querySelectorAll('.contents a[href^="#section-"]').forEach(a=>a.addEventListener('click',()=>{revealSection(a.hash.slice(1));}));if(location.hash)setTimeout(()=>revealSection(decodeURIComponent(location.hash.slice(1))),50);}
 function wirePrototype(p){const frame=document.querySelector('#prototype-frame');const tabs=[...document.querySelectorAll('[data-proto]')];let active=0,startOverride='';
  const select=(i,start='')=>{active=i;startOverride=start;const t=p.prototypes[i];const target=new URL(t.url,location.origin);if(start)target.searchParams.set('start',start);frame.src=target.href;frame.title=`${p.title} — ${t.label} プロトタイプ`;document.querySelector('#external-proto').href=target.href;document.querySelector('#proto-description').textContent=`${t.label} / ${t.description}`;document.querySelector('#prototype-panel').setAttribute('aria-labelledby',`proto-tab-${i}`);tabs.forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1;});};
  document.querySelectorAll('[data-prototype-link]').forEach(link=>link.addEventListener('click',()=>select(Number(link.dataset.prototypeLink),link.dataset.prototypeStart||'')));
@@ -89,6 +90,22 @@ function sectionBlocks(s,p){
 }
 function wireImages(){const dialog=document.querySelector('#lightbox'),img=document.querySelector('#large-image'),zoom=document.querySelector('#zoom-image');const annotated=document.querySelector('#lightbox-screen');document.querySelectorAll('[data-image]').forEach(b=>b.onclick=()=>{img.src=b.dataset.image;img.alt=b.dataset.caption;annotated.classList.toggle('screen-caption-image',Boolean(b.dataset.screenCaptions));annotated.querySelector('.screen-captions')?.remove();if(b.dataset.screenCaptions)annotated.insertAdjacentHTML('beforeend',screenCaptions(JSON.parse(b.dataset.screenCaptions)));document.querySelector('#image-caption').textContent=b.dataset.caption;dialog.classList.remove('actual-size');zoom.textContent='実寸で見る';dialog.showModal();dialog.querySelector('.lightbox-body').scrollTo(0,0);document.body.classList.add('modal-open');});zoom.onclick=()=>{dialog.classList.toggle('actual-size');zoom.textContent=dialog.classList.contains('actual-size')?'全体を見る':'実寸で見る';};document.querySelector('#close-image').onclick=()=>dialog.close();dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});}
 document.querySelector('#back-top').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});};
+
+function wireReportComparison(){
+ const comparison=document.querySelector('[data-report-comparison]');
+ if(!comparison)return;
+ const button=comparison.querySelector('[data-report-toggle]');
+ const status=comparison.querySelector('[role="status"]');
+ const before=comparison.querySelector('#report-before');
+ const after=comparison.querySelector('#report-after');
+ button.addEventListener('click',()=>{
+  const showAfter=after.hidden;
+  before.hidden=showAfter;
+  after.hidden=!showAfter;
+  button.textContent=showAfter?'反映前に戻す':'最新の記録を反映';
+  status.textContent=showAfter?'反映後 · 今週の完了 6件':'反映前 · 今週の完了 5件';
+ });
+}
 
 function wireContact(){const button=document.querySelector('#copy-email');if(!button)return;button.onclick=async()=>{const status=document.querySelector('#contact-status');try{await navigator.clipboard.writeText(content.site.email);status.textContent='メールアドレスをコピーしました。';}catch{status.textContent='コピーできませんでした。上のメールアドレスを選択してコピーしてください。';const range=document.createRange();range.selectNodeContents(document.querySelector('.contact-email'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}};}
 

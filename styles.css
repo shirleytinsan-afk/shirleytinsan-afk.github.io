@@ -285,3 +285,9 @@ body:has(#section-sstudio-handoff) #lightbox #large-image {
   height: auto;
   margin-inline: auto;
 }
+
+.report-comparison { max-width: 1000px; margin: 24px auto; }
+.report-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; }
+.report-status { font-size: 14px; }
+.case-section .report-comparison figure { margin: 14px auto 0; }
+.report-comparison figcaption { margin-top: 8px; text-align: center; font-size: 13px; font-weight: 650; }
