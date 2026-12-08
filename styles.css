@@ -291,3 +291,42 @@ body:has(#section-sstudio-handoff) #lightbox #large-image {
 .report-status { font-size: 14px; }
 .case-section .report-comparison figure { margin: 14px auto 0; }
 .report-comparison figcaption { margin-top: 8px; text-align: center; font-size: 13px; font-weight: 650; }
+
+.menu-flow {
+  display: grid;
+  gap: 12px;
+  margin-block: 20px;
+}
+.menu-flow > div {
+  padding: 16px;
+  border: 1px solid #d8dbd3;
+  border-radius: 12px;
+  background: #fff;
+}
+.menu-flow h3,
+.menu-flow p {
+  margin: 0;
+}
+.menu-flow h3 {
+  font-size: 1rem;
+}
+.menu-flow ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 8px 0;
+  list-style: none;
+}
+.menu-flow li {
+  background: #eeeee7;
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+.menu-flow li + li::before {
+  content: "→";
+  margin-inline-end: 8px;
+}
+.menu-flow p {
+  font-size: .875rem;
+}

@@ -3,7 +3,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const text = s => esc(s).replace(/\n/g,'<br>');
 const url = value => { try {const u=new URL(value,location.origin);return ['https:','http:','mailto:'].includes(u.protocol)?u.href:'#';}catch{return '#';} };
 let content;
-try { const r=await fetch('/content.json?v=portfolio-mini-arcade-scope-20261208');if(!r.ok)throw new Error();content=await r.json();content.projects=content.projects.filter(p=>p.id!=='zuiki');render(); }
+try { const r=await fetch('/content.json?v=portfolio-mini-arcade-decisions-20261208');if(!r.ok)throw new Error();content=await r.json();content.projects=content.projects.filter(p=>p.id!=='zuiki');render(); }
 catch {main.innerHTML='<div class="container error"><h1>読み込みできませんでした</h1><p>ページを再読み込みしてください。</p><button onclick="location.reload()">再読み込み</button></div>';}
 
 function card(p,i){return `<a class="project-card ${p.id==='renraku'?'phone-card':''}" href="${p.external?esc(url(p.external)):'/?project='+p.id}" ${p.external?'target="_blank" rel="noopener noreferrer"':''}><div class="card-art" style="--card-bg:${esc(p.color)}"><span class="project-index">0${i+1}</span><img src="/${esc(p.cover)}" alt="${esc(p.title)}のUI画面" loading="lazy" width="1440" height="1080">${p.id==='renraku'?'<img class="second-phone" src="/assets/renraku-1.png" alt="連絡帳の送信確認画面" loading="lazy">':''}<span class="card-arrow" aria-hidden="true">↗</span></div><p class="eyebrow">${esc(p.category)}</p><h3>${esc(p.title)}</h3><p>${text(p.summary)}</p><small>担当｜${esc(p.role)}</small>${p.id==='mini-arcade'?'<small class="card-disclosure">掲載画面は個人コンセプト版</small>':''}<span class="card-link">${p.external?'ケーススタディを見る →':'ケーススタディを見る →'}</span></a>`;}
@@ -38,6 +38,7 @@ function overview(p){
 }
 
 function block(b){
+ if(b.type==='menu-flow')return `<div class="menu-flow">${b.items.map(item=>`<div><h3>${esc(item.name)}</h3><ol>${item.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>${item.detail?`<p>${esc(item.detail)}</p>`:''}</div>`).join('')}</div>`;
  if(b.type==='report-comparison')return `<div class="report-comparison" data-report-comparison><div class="report-actions"><button type="button" class="pill dark" data-report-toggle aria-controls="report-before report-after">最新の記録を反映</button><p role="status" class="report-status">反映前 · 今週の完了 5件</p></div><div id="report-before">${figure(b.items[0],true)}</div><div id="report-after" hidden>${figure(b.items[1],true)}</div></div>`;
  if(b.type==='confirmation-states')return `<div class="confirmation-states" aria-label="保育士向けの確認ボタンの表示例"><div><small>操作前</small><strong>確認する</strong></div><div><small>操作後</small><strong>✓ 確認済み</strong></div></div>`;
  if(!b.text?.trim()&&!['image','image-pair','object-model'].includes(b.type))return '';
