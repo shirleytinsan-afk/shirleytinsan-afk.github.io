@@ -2875,17 +2875,17 @@
         {
           "label": "Main flow",
           "description": "メインフロー",
-          "url": "/prototypes/index.html?app=mini-arcade&start=27%3A36"
+          "url": "/mini-arcade-demo.html?app=mini-arcade&start=27%3A36"
         },
         {
           "label": "Save data",
           "description": "セーブデータの削除",
-          "url": "/prototypes/index.html?app=mini-arcade&start=27%3A354"
+          "url": "/mini-arcade-demo.html?app=mini-arcade&start=27%3A354"
         },
         {
           "label": "Pause",
           "description": "ポーズ・セーブ・ロード",
-          "url": "/prototypes/index.html?app=mini-arcade&start=27%3A294"
+          "url": "/mini-arcade-demo.html?app=mini-arcade&start=27%3A294"
         }
       ],
       "sections": [
@@ -3218,7 +3218,7 @@
                     "プレイ中",
                     "ポーズ"
                   ],
-                  "detail": "ゲームに戻る ／ 確認画面を経てタイトル選択に戻る"
+                  "detail": "再開 → プレイ中 ／ リセット → ゲームのタイトル画面 ／ 終了 → 筐体のタイトル選択メニュー"
                 }
               ]
             },
@@ -3259,7 +3259,7 @@
             },
             {
               "id": "168:203",
-              "text": "ポーズメニューに再開・セーブ・ロード・リセット・タイトル選択への復帰をまとめました。リセットや終了では、戻り先と未保存の内容が失われることを確認画面で示します。",
+              "text": "ポーズからリセットすると、プレイ中のゲームのタイトル画面へ戻ります。終了すると、筐体のタイトル選択メニューへ戻ります。どちらも決定前に戻り先と未保存の内容が失われることを示します。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -3838,16 +3838,25 @@
               "id": "168:302-note",
               "type": "text",
               "size": 16,
-              "text": "「はい」で決定すると、ゲームをリセットしてタイトル選択に戻ります。未保存の内容は失われます。"
+              "text": "「はい」で決定すると、プレイ中のゲームのタイトル画面に戻ります。元のゲームではここからデモループが始まります。未保存の内容は失われます。"
             },
             {
               "id": "168:302",
-              "name": "リセット確認で「はい」を選択",
+              "name": "プレイ中のゲームへのリセット確認",
               "w": 1440,
               "h": 1080,
               "type": "image",
-              "src": "mini-arcade-reset-yes.png",
+              "src": "mini-arcade-reset-confirmation.jpg",
               "alt": "リセット確認で「はい」を選択"
+            },
+            {
+              "type": "image",
+              "id": "mini-arcade-reset-title",
+              "name": "リセット後のタイトル画面",
+              "alt": "リセット後｜プレイ中だったゲームのタイトル画面に戻る",
+              "src": "mini-arcade-reset-title.jpg",
+              "w": 1440,
+              "h": 1080
             },
             {
               "id": "168:305",
@@ -3860,7 +3869,7 @@
               "id": "168:306-note",
               "type": "text",
               "size": 16,
-              "text": "「はい」で決定すると、ゲームを終了してタイトル選択に戻ります。未保存の内容は失われます。"
+              "text": "「はい」で決定すると、ゲームを終了して筐体のタイトル選択メニューに戻ります。未保存の内容は失われます。"
             },
             {
               "id": "168:306",
