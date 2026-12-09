@@ -330,3 +330,14 @@ body:has(#section-sstudio-handoff) #lightbox #large-image {
 .menu-flow p {
   font-size: .875rem;
 }
+
+.case-decision {
+  line-height: 1.75;
+  margin: 0 0 18px;
+}
+.case-overview .case-evidence {
+  margin: 0 auto;
+}
+.case-overview .case-evidence figcaption {
+  text-align: center;
+}
