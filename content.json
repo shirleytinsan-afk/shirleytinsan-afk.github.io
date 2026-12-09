@@ -4033,8 +4033,8 @@
       "title": "COSMO CATCH",
       "category": "自主制作 · INTERACTION",
       "group": "Independent exploration",
-      "summary": "クレーンゲームのプレイ画面と、店舗スタッフが使う設定画面を設計しました。",
-      "role": "企画・体験方針・ビジュアル方向の決定",
+      "summary": "景品や手元に視線が移っても、残り時間と次の操作が分かるクレーンゲームを設計しました。店舗スタッフ向けには、編集中の値と保存済みの値が分かる設定画面を用意しました。",
+      "role": "企画・操作ルールと状態設計・ビジュアル方針（UI展開・原型制作にAIを使用）",
       "cover": "assets/190-173.png",
       "color": "#cfe7e7",
       "prototypes": [
@@ -4051,404 +4051,12 @@
       ],
       "sections": [
         {
-          "id": "190:216",
-          "title": "プレイ中の残り時間と0秒の動作",
-          "blocks": [
-            {
-              "id": "190:217",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  04",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:218",
-              "text": "プレイ中の残り時間と0秒の動作",
-              "size": 36,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:219",
-              "text": "残り時間の数字は同じ場所に置きます。残りわずかになると、色と状態名の両方で知らせます。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:226",
-              "text": "読み取りを優先した整理",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:227",
-              "text": "0秒で自動キャッチすることは、左側の案内にまとめました。タイマーの下と画面下部に重複していた警告文と、残り時間に連動しない弧線を外しました。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:228",
-              "text": "要検証：色を手がかりにしなくても、0秒で自動キャッチすることが伝わるか。",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:221",
-              "text": "通常 / 白い数字・プレイ中",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:222",
-              "name": "COSMO / Case illustration / 1",
-              "w": 1920,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/190-222.png",
-              "alt": "警告は、色だけに任せない。"
-            },
-            {
-              "id": "190:224",
-              "text": "注意 / ピンクの数字・残り時間わずか",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:225",
-              "name": "COSMO / Case illustration / 2",
-              "w": 1920,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/190-225.png",
-              "alt": "警告は、色だけに任せない。"
-            }
-          ]
-        },
-        {
-          "id": "190:261",
-          "title": "待機画面の動きとプレイ中の数字",
-          "blocks": [
-            {
-              "id": "190:262",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  07",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:263",
-              "text": "待機画面の動きとプレイ中の数字",
-              "size": 36,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:264",
-              "text": "画面が切り替わっても背景を揃え、残り時間は同じ位置に表示します。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:274",
-              "text": "200 ms",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:275",
-              "text": "主な画面遷移 / Dissolve",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:276",
-              "text": "1秒ごと",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:277",
-              "text": "残秒更新 / 瞬時に切替",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:278",
-              "text": "5秒 → 0秒",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:279",
-              "text": "注意表示 → 自動キャッチ",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:280",
-              "text": "デモは30秒で、開始前に3・2・1を表示します。待機中は開始案内にゆるい動きを付け、プレイ中の残り時間は点滅させません。秒数はデモ用です。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:281",
-              "text": "▶ プレイヤー：起動から終了まで",
-              "size": 20,
-              "link": null,
-              "type": "text",
-              "prototypeIndex": 0
-            },
-            {
-              "id": "190:282",
-              "text": "▶ スタッフ：選択・保存・未保存退出",
-              "size": 20,
-              "link": null,
-              "type": "text",
-              "prototypeIndex": 1
-            },
-            {
-              "id": "190:266",
-              "text": "待機 / 開始案内を強調",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:267",
-              "name": "COSMO / Case illustration / 0",
-              "w": 1920,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/190-267.png",
-              "alt": "動きで誘い、数字を動かさない。"
-            },
-            {
-              "id": "190:269",
-              "text": "残り5秒 / 数字の位置は固定",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:270",
-              "name": "COSMO / Case illustration / 2",
-              "w": 1920,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/190-270.png",
-              "alt": "動きで誘い、数字を動かさない。"
-            },
-            {
-              "id": "190:272",
-              "text": "0秒 / 自動キャッチへ移行",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:273",
-              "name": "COSMO / Case illustration / 9",
-              "w": 1920,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/190-273.png",
-              "alt": "動きで誘い、数字を動かさない。"
-            }
-          ]
-        },
-        {
-          "id": "190:245",
-          "title": "店員がBGMを変更・保存する",
-          "blocks": [
-            {
-              "id": "190:246",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  06",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:247",
-              "text": "店員がBGMを変更・保存する",
-              "size": 36,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:248",
-              "text": "BGMを例に、選択、保存前の確認、未保存で戻るときの操作を示します。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:258",
-              "text": "設定が反映されるタイミング",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:259",
-              "text": "BGMは選んだだけでは変わらず、確認して保存すると反映されます。未保存のまま戻る場合は、編集を続けるか変更を破棄するかを選びます。プレイ時間の設定には、保存失敗と再試行も用意しました。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:260",
-              "text": "要検証：何が保存済みか、破棄すると何が残るかを説明できるか。実機への保存ではなく、プロトタイプ内の状態保持です。",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:250",
-              "text": "選択 / SILENTを選ぶ例",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:251",
-              "name": "COSMO / Case illustration / 6",
-              "w": 474,
-              "h": 267,
-              "type": "image",
-              "src": "assets/190-251.png",
-              "alt": "「選んだ」と「保存した」を分ける。"
-            },
-            {
-              "id": "190:253",
-              "text": "確認 / 保存する内容を読む",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:254",
-              "name": "COSMO / Case illustration / 7",
-              "w": 474,
-              "h": 267,
-              "type": "image",
-              "src": "assets/190-254.png",
-              "alt": "「選んだ」と「保存した」を分ける。"
-            },
-            {
-              "id": "190:256",
-              "text": "退出 / 続ける・破棄を選ぶ",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:257",
-              "name": "COSMO / Case illustration / 8",
-              "w": 1920,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/190-257.png",
-              "alt": "「選んだ」と「保存した」を分ける。"
-            }
-          ]
-        },
-        {
-          "id": "190:306",
-          "title": "制作中に直した点と今後の確認",
-          "blocks": [
-            {
-              "id": "190:307",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  09",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:308",
-              "text": "制作中に直した点と今後の確認",
-              "size": 36,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:309",
-              "text": "利用者テストは未実施です。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:310",
-              "text": "制作レビューで修正したこと",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:311",
-              "text": "背景と文字位置、画面の切り替えを統一しました。クレジット消費から終了後までの分岐と、7項目の選択・保存・破棄をプロトタイプにつなぎ、保存後は一覧にも反映させました。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:312",
-              "text": "次に観察すること",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:313",
-              "text": "・初見で手元の開始操作が分かるか\n・残秒とクレジットを区別できるか\n・0秒での自動キャッチを予測できるか\n・保存と変更破棄の結果を説明できるか\n実機の視距離・照明・入力条件も要検証。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:314",
-              "text": "実機で確認すること",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:315",
-              "text": "実機では、視距離・照明・入力条件の違いを確認します。設定の永続保存、プレイヤー画面への反映、音声、多言語、センサー連携は今後の検討範囲です。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:316",
-              "text": "コンセプト設計 / クリック・キーで物理操作を代替。センサー・記録はデモ。復旧時の補償ルールは仮説。",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            }
-          ]
-        },
-        {
           "id": "190:182",
           "title": "画面とジョイスティック・ボタンの役割",
           "blocks": [
             {
               "id": "190:183",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  02",
+              "text": "CABINET & CONTROLS",
               "size": 12,
               "link": null,
               "type": "text"
@@ -4476,7 +4084,7 @@
             },
             {
               "id": "190:198",
-              "text": "プレイヤーはジョイスティックで位置を合わせ、手元のボタンでキャッチする。画面上にタッチ用の開始ボタンは置かない。",
+              "text": "ジョイスティックで景品に狙いを合わせ、手元のボタンで開始・キャッチします。画面には、いまの状態と次の操作を表示します。",
               "size": 16,
               "link": null,
               "type": "text"
@@ -4490,43 +4098,8 @@
             },
             {
               "id": "190:200",
-              "text": "景品 ↔ 操作部 ↔ 画面。短い視認でも残り時間を把握できるように、数字の位置と大きさを固定する。",
+              "text": "景品・操作部・画面の間で視線が移るため、画面に目を戻したとき、残り時間を同じ位置で見つけられるようにしました。",
               "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:201",
-              "text": "実機とデモの違い",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:202",
-              "text": "クリックやキーは物理入力の代替。0秒で自動キャッチするルールを採用。開始ボタンの兼用はコンセプト上の想定。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:186",
-              "text": "画面 → 景品 → 手元の操作 → 画面",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:190",
-              "text": "01  DISPLAY",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:188",
-              "text": "状態・残り時間・次の行動",
-              "size": 20,
               "link": null,
               "type": "text"
             },
@@ -4537,130 +4110,338 @@
               "h": 1080,
               "type": "image",
               "src": "assets/190-189.png",
-              "alt": "画面と、手元の操作をつなぐ。"
+              "alt": "筐体の設置イメージ｜画面で状態を確認し、手元のジョイスティックとボタンで操作する"
             },
             {
-              "id": "190:191",
-              "text": "02  景品を見る場所",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:192",
-              "text": "景品とクレーンアームの位置を確認する空間。\n画面は景品の位置を代わりに表示しない。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:193",
-              "text": "03  JOYSTICK",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:194",
-              "text": "位置合わせ",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:195",
-              "text": "04  BUTTON",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:196",
-              "text": "開始 / キャッチ",
-              "size": 16,
-              "link": null,
-              "type": "text"
+              "id": "cosmo-controls-note",
+              "type": "text",
+              "text": "操作デモではクリックやキーで物理入力を再現します。開始とキャッチを同じ物理ボタンで行う想定です。",
+              "size": 14
             }
           ],
-          "collapsed": true
+          "collapsed": false
         },
         {
-          "id": "190:203",
-          "title": "待機画面とプレイ画面の優先情報",
+          "id": "190:216",
+          "title": "プレイヤーが残り時間と次の操作を把握する",
           "blocks": [
             {
-              "id": "190:204",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  03",
+              "id": "190:217",
+              "text": "PLAYER",
               "size": 12,
               "link": null,
               "type": "text"
             },
             {
-              "id": "190:205",
-              "text": "待機画面とプレイ画面の優先情報",
+              "id": "190:218",
+              "text": "プレイヤーが残り時間と次の操作を把握する",
               "size": 36,
               "link": null,
               "type": "text"
             },
             {
-              "id": "190:206",
-              "text": "待機中はゲームの見た目を伝え、プレイ中は残り時間を先に読めるようにしました。",
+              "id": "190:219",
+              "text": "待機中は立体素材と動きで開始案内に目を向けてもらいます。遊んでいる間は装飾を小さくし、残り時間を同じ位置に点滅なしで表示します。",
               "size": 16,
               "link": null,
               "type": "text"
             },
             {
-              "id": "190:213",
-              "text": "プレイ中は装飾を縮小",
+              "id": "cosmo-player-start",
+              "type": "image-pair",
+              "captionPosition": "top",
+              "items": [
+                {
+                  "id": "190:209",
+                  "name": "COSMO / Case illustration / 0",
+                  "w": 1920,
+                  "h": 1080,
+                  "type": "image",
+                  "src": "assets/190-209.png",
+                  "alt": "待機｜開始方法と必要なクレジットを表示"
+                },
+                {
+                  "id": "cosmo-count-in",
+                  "type": "image",
+                  "src": "cosmo-count-in.jpg",
+                  "alt": "開始前｜3・2・1でプレイの開始を予告",
+                  "w": 1600,
+                  "h": 900
+                }
+              ]
+            },
+            {
+              "id": "cosmo-player-timer",
+              "type": "image-pair",
+              "captionPosition": "top",
+              "items": [
+                {
+                  "id": "190:222",
+                  "name": "COSMO / Case illustration / 1",
+                  "w": 1920,
+                  "h": 1080,
+                  "type": "image",
+                  "src": "assets/190-222.png",
+                  "alt": "プレイ中｜残り時間を固定位置に表示"
+                },
+                {
+                  "id": "190:225",
+                  "name": "COSMO / Case illustration / 2",
+                  "w": 1920,
+                  "h": 1080,
+                  "type": "image",
+                  "src": "assets/190-225.png",
+                  "alt": "残り5秒｜色と「残り時間わずか」で注意を表示"
+                }
+              ]
+            },
+            {
+              "id": "cosmo-auto-heading",
+              "type": "text",
+              "text": "0秒で自動キャッチ",
+              "size": 20
+            },
+            {
+              "id": "cosmo-auto-detail",
+              "type": "text",
+              "text": "残り時間が尽きると、自動でキャッチに移ります。「自動キャッチ中」と表示して、操作受付が終わったことを伝えます。",
+              "size": 16
+            },
+            {
+              "id": "cosmo-auto-catch",
+              "type": "image",
+              "src": "cosmo-auto-catch.jpg",
+              "alt": "0秒｜自動キャッチ中。操作受付は終了",
+              "w": 1600,
+              "h": 900
+            },
+            {
+              "id": "cosmo-player-timing",
+              "type": "text",
+              "text": "デモではプレイ時間を30秒に設定しています。開始前の3・2・1はプレイ時間とは別のカウントです。",
+              "size": 14
+            },
+            {
+              "id": "190:281",
+              "text": "プレイヤー操作を体験する ↗",
               "size": 20,
               "link": null,
-              "type": "text"
-            },
+              "type": "text",
+              "prototypeIndex": 0
+            }
+          ],
+          "aliases": [
+            "190:203",
+            "190:261"
+          ]
+        },
+        {
+          "id": "190:245",
+          "title": "店員が設定を変更し、保存した値を確かめる",
+          "blocks": [
             {
-              "id": "190:214",
-              "text": "待機中は立体素材を大きく表示します。プレイ中は小さくし、濃い色のパネルに残り時間を表示します。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:215",
-              "text": "要検証：景品を見ながらでも、残り時間とクレジットを区別できるか。",
+              "id": "190:246",
+              "text": "STAFF",
               "size": 12,
               "link": null,
               "type": "text"
             },
             {
-              "id": "190:208",
-              "text": "01 / 待機：遊びへの期待",
+              "id": "190:247",
+              "text": "店員が設定を変更し、保存した値を確かめる",
+              "size": 36,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "190:248",
+              "text": "7項目を用途別に分け、分類から設定を選び、編集・確認・保存を経て一覧へ戻る手順に揃えました。待機中のBGMを例に、編集中と保存済みの値を区別する仕組みを示します。",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "cosmo-staff-save",
+              "type": "text",
+              "text": "SILENTを選んで保存する",
+              "size": 20
+            },
+            {
+              "id": "190:259",
+              "text": "設定の保存後も受付停止は続きます。保存した設定は次の受付から適用する想定とし、確認画面にそのタイミングを表示しました。",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "cosmo-staff-confirm",
+              "type": "image-pair",
+              "captionPosition": "top",
+              "items": [
+                {
+                  "id": "cosmo-sound-confirm",
+                  "type": "image",
+                  "src": "cosmo-sound-confirm.jpg",
+                  "alt": "保存前｜SILENTはまだ保存されていない",
+                  "w": 1600,
+                  "h": 900
+                },
+                {
+                  "id": "cosmo-sound-saved",
+                  "type": "image",
+                  "src": "cosmo-sound-saved.jpg",
+                  "alt": "保存後｜保存の完了を表示。受付停止は継続",
+                  "w": 1600,
+                  "h": 900
+                }
+              ]
+            },
+            {
+              "id": "cosmo-staff-discard",
+              "type": "text",
+              "text": "別の候補を選んで、保存せずに戻る",
+              "size": 20
+            },
+            {
+              "id": "cosmo-staff-discard-detail",
+              "type": "text",
+              "text": "保存後に「案内音のみ」を選び、未保存の変更を破棄すると、一覧には保存済みのSILENTが残ります。",
+              "size": 16
+            },
+            {
+              "id": "cosmo-staff-result",
+              "type": "image-pair",
+              "captionPosition": "top",
+              "items": [
+                {
+                  "id": "190:257",
+                  "name": "COSMO / Case illustration / 8",
+                  "w": 1920,
+                  "h": 1080,
+                  "type": "image",
+                  "src": "assets/190-257.png",
+                  "alt": "退出確認｜編集中の値を破棄し、保存済みの値を保持"
+                },
+                {
+                  "id": "cosmo-sound-list",
+                  "type": "image",
+                  "src": "cosmo-sound-list.jpg",
+                  "alt": "保存後と破棄後の一覧｜保存済みのSILENTを表示",
+                  "w": 1600,
+                  "h": 900
+                }
+              ]
+            },
+            {
+              "id": "cosmo-staff-state-note",
+              "type": "text",
+              "text": "掲載画面は原型内で確認できる状態を示しています。設定値は同一セッション内で保持します。",
+              "size": 14
+            },
+            {
+              "id": "190:282",
+              "text": "スタッフの設定・保存・破棄を試す ↗",
+              "size": 20,
+              "link": null,
+              "type": "text",
+              "prototypeIndex": 1
+            }
+          ],
+          "prototypeAfter": true
+        },
+        {
+          "id": "190:306",
+          "title": "原型で確認できること・実機で確かめたいこと",
+          "blocks": [
+            {
+              "id": "190:307",
+              "text": "OUTCOME & VALIDATION",
+              "size": 12,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "190:308",
+              "text": "原型で確認できること・実機で確かめたいこと",
+              "size": 36,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "190:310",
+              "text": "操作デモで確認できること",
               "size": 20,
               "link": null,
               "type": "text"
             },
             {
-              "id": "190:209",
-              "name": "COSMO / Case illustration / 0",
-              "w": 1920,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/190-209.png",
-              "alt": "待機では世界観。操作中は残り時間。"
+              "id": "190:311",
+              "text": "プレイヤー側では残り時間の注意から自動キャッチ、終了までを体験できます。スタッフ側ではBGMを保存して一覧の値を確認し、次の変更を破棄しても保存済みの値が残ることを確かめられます。",
+              "size": 16,
+              "link": null,
+              "type": "text"
             },
             {
-              "id": "190:211",
-              "text": "02 / プレイ：行動と数字",
+              "id": "190:312",
+              "text": "利用者と実機で確かめたいこと",
               "size": 20,
               "link": null,
               "type": "text"
             },
             {
-              "id": "190:212",
-              "name": "COSMO / Case illustration / 1",
-              "w": 1920,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/190-212.png",
-              "alt": "待機では世界観。操作中は残り時間。"
+              "id": "190:313",
+              "text": "プレイヤー：景品から画面に目を戻したとき、残り時間とクレジットを区別し、0秒で起きることを予測できるか。\nスタッフ：どの値が保存済みか、破棄した後に何が残るかを説明できるか。",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "190:315",
+              "text": "利用者テスト・実機連携は未実施です。筐体の視距離、照明、物理入力、設定の永続保存と実機への反映は今後の確認項目です。",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "190:166",
+          "title": "制作概要とAIの使用範囲",
+          "blocks": [
+            {
+              "id": "190:168",
+              "text": "PROJECT SCOPE",
+              "size": 12,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "190:169",
+              "text": "クレーンゲームのUIと操作デモ",
+              "size": 56,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "190:178",
+              "text": "実務でのクレーンゲームUIの経験をもとに、自主制作として設計しました。視線が景品や手元に移っても、画面を見直したときに残り時間と次の操作が分かるかを考えました。",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "190:175",
+              "text": "対象：プレイヤーと店舗スタッフ\n画面：16:9（1920 × 1080）\n成果物：両者の画面、状態設計、操作デモ\n実機連携・利用者テスト：未実施",
+              "size": 16,
+              "link": null,
+              "type": "text"
+            },
+            {
+              "id": "190:176",
+              "text": "担当：企画、体験方針、操作ルール・状態の設計、視覚方向の選択。\nAI支援：構成整理、UI展開、プロトタイプ制作。",
+              "size": 12,
+              "link": null,
+              "type": "text"
             }
           ],
           "collapsed": true
@@ -4671,7 +4452,7 @@
           "blocks": [
             {
               "id": "190:230",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  05",
+              "text": "STAFF SETTINGS",
               "size": 12,
               "link": null,
               "type": "text"
@@ -4768,7 +4549,7 @@
           "blocks": [
             {
               "id": "190:284",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  08",
+              "text": "VISUAL RULES",
               "size": 12,
               "link": null,
               "type": "text"
@@ -4861,121 +4642,19 @@
           "collapsed": true
         },
         {
-          "id": "190:166",
-          "title": "制作概要とAIの使用範囲",
-          "blocks": [
-            {
-              "id": "190:168",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  01",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:169",
-              "text": "クレーンゲームのUIと操作デモ",
-              "size": 56,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:170",
-              "text": "COSMO CATCH — クレーンゲームのUI・状態・モーション設計",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:172",
-              "text": "PLAYER / 世界観を伝える待機画面",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:173",
-              "name": "COSMO / Case illustration / 0",
-              "w": 1920,
-              "h": 1080,
-              "type": "image",
-              "src": "assets/190-173.png",
-              "alt": "遊びの期待と、操作の確かさ。"
-            },
-            {
-              "id": "190:174",
-              "text": "制作範囲",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:175",
-              "text": "対象：プレイヤーと店舗スタッフ\n画面：16:9（1920 × 1080）\n成果物：両者の画面、状態設計、操作デモ\n実機連携・利用者テスト：未実施",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:176",
-              "text": "本人：企画、体験方針、視覚方向の選択\nAI支援：構成整理、UI展開、プロトタイプ制作\n会社の納品物・内部情報は掲載しない",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:177",
-              "text": "設計の出発点",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:178",
-              "text": "実務でのクレーンゲームUIの経験をもとに、自主制作として設計しました。視線が景品や手元に移っても、画面を見直したときに残り時間と次の操作が分かるかを考えました。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:179",
-              "text": "プロトタイプ：クリック・キーで物理入力を代替します。ページ内のプレイヤーで操作できます。",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:180",
-              "text": "Player｜起動から終了まで体験する ↗",
-              "size": 20,
-              "link": null,
-              "type": "text",
-              "prototypeIndex": 0
-            },
-            {
-              "id": "190:181",
-              "text": "Staff｜設定・保存・破棄を体験する ↗",
-              "size": 20,
-              "link": null,
-              "type": "text",
-              "prototypeIndex": 1
-            }
-          ],
-          "collapsed": true
-        },
-        {
           "id": "190:317",
-          "title": "付録 / 操作理解テスト",
+          "title": "付録 / 操作理解テストと観察記録",
           "blocks": [
             {
               "id": "190:318",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  10",
+              "text": "APPENDIX",
               "size": 12,
               "link": null,
               "type": "text"
             },
             {
               "id": "190:319",
-              "text": "付録 / 操作理解テスト",
+              "text": "付録 / 操作理解テストと観察記録",
               "size": 36,
               "link": null,
               "type": "text"
@@ -5042,126 +4721,29 @@
               "size": 16,
               "link": null,
               "type": "text"
+            },
+            {
+              "id": "cosmo-observation",
+              "type": "text",
+              "text": "観察記録",
+              "size": 20
+            },
+            {
+              "id": "cosmo-observation-fields",
+              "type": "text",
+              "text": "参加者ID・役割／経験、使用版・表示条件、課題ごとの最初の行動・発話、迷い・介助の有無、観察後に変更する点を記録します。",
+              "size": 16
             }
           ],
-          "collapsed": true
-        },
-        {
-          "id": "190:329",
-          "title": "付録 / 観察記録シート",
-          "blocks": [
-            {
-              "id": "190:330",
-              "text": "COSMO CATCH  /  PORTFOLIO  /  11",
-              "size": 12,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:331",
-              "text": "付録 / 観察記録シート",
-              "size": 36,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:332",
-              "text": "1人につき1枚複製。個人名ではなく参加者IDを使用。未実施の欄は空欄のまま保管する。",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:333",
-              "text": "セッション情報",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:334",
-              "text": "実施日：＿＿＿＿　参加者ID：＿＿＿＿　役割／経験：＿＿＿＿\n画面・デモの版：＿＿＿＿　表示サイズ／距離：＿＿＿＿\n記録への同意：＿＿＿＿　使用した入力：＿＿＿＿",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:335",
-              "text": "A / 開始操作",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:336",
-              "text": "行動／発話：＿＿＿＿　迷い／誤解：＿＿＿＿\n介助・プロトタイプの制限：＿＿＿＿　解釈と改善案：＿＿＿＿",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:337",
-              "text": "B / 数字と0秒の理解",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:338",
-              "text": "行動／発話：＿＿＿＿　迷い／誤解：＿＿＿＿\n介助・プロトタイプの制限：＿＿＿＿　解釈と改善案：＿＿＿＿",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:339",
-              "text": "C / 変更と保存",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:340",
-              "text": "行動／発話：＿＿＿＿　迷い／誤解：＿＿＿＿\n介助・プロトタイプの制限：＿＿＿＿　解釈と改善案：＿＿＿＿",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:341",
-              "text": "D / 未保存の変更と退出",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:342",
-              "text": "行動／発話：＿＿＿＿　迷い／誤解：＿＿＿＿\n介助・プロトタイプの制限：＿＿＿＿　解釈と改善案：＿＿＿＿",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:343",
-              "text": "セッション後に記入",
-              "size": 20,
-              "link": null,
-              "type": "text"
-            },
-            {
-              "id": "190:344",
-              "text": "観察された事実：＿＿＿＿\n変更する箇所と理由：＿＿＿＿\n再確認する課題：＿＿＿＿",
-              "size": 16,
-              "link": null,
-              "type": "text"
-            }
-          ],
-          "collapsed": true
+          "collapsed": true,
+          "aliases": [
+            "190:329"
+          ]
         }
       ],
       "overview": {
-        "scope": "企画・体験方針・ビジュアル方向の決定",
-        "status": "自主制作／実機連携・利用者テスト未実施",
+        "scope": "企画・操作ルールと状態設計・ビジュアル方針（UI展開・原型制作にAIを使用）",
+        "status": "自主制作／操作プロトタイプあり／実機連携・利用者テスト未実施",
         "image": {
           "id": "190:173",
           "name": "COSMO / Case illustration / 0",
@@ -5172,7 +4754,7 @@
           "alt": "COSMO CATCHの待機画面"
         },
         "action": {
-          "label": "プレイ中の残り時間を体験する",
+          "label": "プレイヤー操作を体験する",
           "index": 0
         }
       }
