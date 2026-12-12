@@ -2550,63 +2550,56 @@
             {
               "type": "text",
               "id": "renraku-ui-label",
-              "text": "DESIGN SYSTEM / 自主制作内の共通ルール",
+              "text": "DESIGN SYSTEM / 自主制作",
               "size": 12
             },
             {
               "type": "text",
               "id": "renraku-ui-title",
-              "text": "共通UIと状態設計",
+              "text": "画面の一貫性を支える共通ルール",
               "size": 32
             },
             {
               "type": "text",
               "id": "renraku-ui-body",
-              "text": "Figma上の現行Hi-Fiを見直し、画面を横断して使う色・文字・余白・ボタン・入力欄・ナビゲーションを共通ルールとして整理しました。保護者と保育士では役割が異なるため、ナビゲーションや確認操作は役割別にしています。症状グラフや受診記録など、内容が異なる画面固有の要素は無理に共通部品へまとめていません。\n入力・確認・送信完了を分け、状態色には文言やアイコンを添える設計です。送信失敗時は入力内容を保ち、再送信または下書きに戻る選択肢を示します。",
+              "text": "保護者と保育士で利用目的が異なるため、役割別のナビゲーションは残しながら、色・余白・入力状態・エラー時の案内を整理しました。",
               "size": 16
             },
             {
-              "type": "text",
-              "id": "renraku-ui-tokens-title",
-              "text": "色・文字・余白のルール",
-              "size": 20
+              "type": "figma-gallery",
+              "id": "renraku-ui-gallery",
+              "items": [
+                {
+                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2713-305",
+                  "title": "色の役割と状態",
+                  "kicker": "01 / COLOR",
+                  "ratio": "1200 / 1190"
+                },
+                {
+                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2713-409",
+                  "title": "文字と余白のルール",
+                  "kicker": "02 / LAYOUT",
+                  "ratio": "1200 / 826"
+                },
+                {
+                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2714-333",
+                  "title": "入力・選択パーツ",
+                  "kicker": "03 / FORMS",
+                  "ratio": "1200 / 1049"
+                },
+                {
+                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2714-459",
+                  "title": "記録と状態のパターン",
+                  "kicker": "04 / PATTERNS",
+                  "ratio": "1200 / 775"
+                }
+              ]
             },
             {
               "type": "text",
-              "id": "renraku-ui-tokens-body",
-              "text": "設計原則は「あたたかさと読みやすさ」「情報の役割を分ける」「確認してから共有する」の3点です。ページ背景は #FFF9F2、カードは #FFFFFF、主要テキストは #29251F、補助テキストは #756D64、主要操作は #B85C22。睡眠・食事・排便・健康の記録カテゴリ色と、成功・警告・エラー・案内の状態色を分けています。状態は色だけに頼らず、説明文やアイコンも添えます。\n文字は Noto Sans JP を使用し、画面タイトル18px、セクションラベル14px、入力値14px、補足12pxなど用途ごとの階層を設定。余白は4・8・12・16・24・32・40pxの段階で整理しました。",
-              "size": 16
-            },
-            {
-              "type": "text",
-              "id": "renraku-ui-components-title",
-              "text": "コンポーネントと画面パターン",
-              "size": 20
-            },
-            {
-              "type": "text",
-              "id": "renraku-ui-components-body",
-              "text": "ボタンは主要・補助・非活性・削除に分類。共通入力欄、一覧カード、日付選択、親・保育士それぞれのナビゲーションを用意しました。登園・欠席、機嫌・症状、投薬確認は選択状態を整理し、画面固有の受診記録や症状グラフは個別パターンとして扱います。\n例外時は、記録がない画面に最初の記録への入口を設ける、送信失敗では入力内容を保持して再送信／下書きを提示する、写真の一部失敗では成功分を残して再試行／除外を選べるようにする、といった回復方法を設計しました。",
-              "size": 16
-            },
-            {
-              "type": "text",
-              "id": "renraku-ui-coverage-title",
-              "text": "画面への適用範囲と制作状況",
-              "size": 20
-            },
-            {
-              "type": "text",
-              "id": "renraku-ui-coverage-body",
-              "text": "Figmaでは9つの機能領域にまたがる118画面・状態を分類し、共通部品を使う範囲と画面固有のパターンを整理しています。これは自主制作内で作成した画面・部品のルールです。開発実装、チームへの導入、利用者・エンジニアとの検証、実運用は行っていません。プロトタイプの送信・保存も実サービスには接続していません。",
-              "size": 16
-            },
-            {
-              "type": "figma-embed",
-              "id": "renraku-ui-figma-canvas",
-              "title": "連絡帳 Design System",
-              "caption": "Figma原本のデザインシステム画面",
-              "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D103-7"
+              "id": "renraku-ui-disclosure",
+              "text": "9つの機能領域、118画面・状態を分類した自主制作内のルールです。開発実装・チーム運用・利用者／エンジニアによる検証は未実施です。",
+              "size": 14
             }
           ]
         },
