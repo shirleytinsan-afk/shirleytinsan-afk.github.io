@@ -2602,10 +2602,10 @@
               "size": 16
             },
             {
-              "type": "link",
+              "type": "text",
               "id": "renraku-ui-figma-link",
-              "label": "Figmaでデザインシステムを見る",
-              "href": "https://www.figma.com/design/z3MRsHNpXtQITVZiT3UZWd/%E9%80%A3%E7%B5%A1%E5%B8%B3?node-id=103-7"
+              "text": "Figma 原本： https://www.figma.com/design/z3MRsHNpXtQITVZiT3UZWd/連絡帳?node-id=103-7",
+              "size": 14
             }
           ]
         },
