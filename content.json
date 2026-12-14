@@ -2566,93 +2566,135 @@
               "size": 16
             },
             {
-              "type": "figma-system-window",
-              "id": "renraku-ui-gallery",
-              "items": [
+              "type": "design-system-gallery",
+              "groups": [
                 {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2712-40",
-                  "title": "基本ルール",
-                  "kicker": "01 / FOUNDATIONS",
-                  "ratio": "1200 / 797",
-                  "description": "共通して使うデザインの基本ルールをまとめています。"
+                  "title": "全体像",
+                  "description": "デザインシステムの設計判断と対象範囲。",
+                  "items": [
+                    {
+                      "title": "00 / 概要",
+                      "description": "構成、参照方法、対象画面",
+                      "src": "assets/renraku-design-system/00-overview.png",
+                      "alt": "連絡帳デザインシステムの概要と対象範囲",
+                      "w": 1200,
+                      "h": 1117
+                    }
+                  ]
                 },
                 {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2713-305",
-                  "title": "色の役割と状態",
-                  "kicker": "02 / COLOR",
-                  "ratio": "1200 / 1190",
-                  "description": "情報の種類や状態を見分けるための色の役割を整理しています。"
+                  "title": "基礎ルール",
+                  "description": "既存画面で使われている色・文字・余白のルール。",
+                  "items": [
+                    {
+                      "title": "01 / 設計原則",
+                      "description": "温かさ、読みやすさ、情報の役割",
+                      "src": "assets/renraku-design-system/01-principles.png",
+                      "alt": "連絡帳の設計原則",
+                      "w": 1200,
+                      "h": 797
+                    },
+                    {
+                      "title": "02 / 色",
+                      "description": "基本色、操作色、記録カテゴリ、状態色",
+                      "src": "assets/renraku-design-system/02-color.png",
+                      "alt": "連絡帳で使用する色と役割",
+                      "w": 1200,
+                      "h": 1190
+                    },
+                    {
+                      "title": "03 / 文字",
+                      "description": "画面で使われているサイズと階層",
+                      "src": "assets/renraku-design-system/03-typography.png",
+                      "alt": "連絡帳の文字階層と使用例",
+                      "w": 1200,
+                      "h": 707
+                    },
+                    {
+                      "title": "04 / 余白・角丸・グリッド",
+                      "description": "402px画面の余白、角丸、境界線",
+                      "src": "assets/renraku-design-system/04-layout.png",
+                      "alt": "連絡帳の余白、角丸、画面グリッドと境界線",
+                      "w": 1200,
+                      "h": 1085
+                    }
+                  ]
                 },
                 {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2713-381",
-                  "title": "文字の階層",
-                  "kicker": "03 / TYPOGRAPHY",
-                  "ratio": "1200 / 710",
-                  "description": "見出しや本文など、文字の階層を整理しています。"
+                  "title": "共通コンポーネント",
+                  "description": "保護者端・保育士端で使われている操作部品。",
+                  "items": [
+                    {
+                      "title": "05 / ボタン",
+                      "description": "主要操作、補助操作、非活性、削除",
+                      "src": "assets/renraku-design-system/05-buttons.png",
+                      "alt": "連絡帳のボタン種類と状態",
+                      "w": 1200,
+                      "h": 766
+                    },
+                    {
+                      "title": "06 / 入力・選択・日付",
+                      "description": "入力欄、選択状態、日付ピッカー",
+                      "src": "assets/renraku-design-system/06-forms.png",
+                      "alt": "連絡帳の入力欄、選択肢、日付ピッカー",
+                      "w": 1200,
+                      "h": 1049
+                    },
+                    {
+                      "title": "07 / ナビゲーション・アイコン",
+                      "description": "保護者端と保育士端のナビゲーション",
+                      "src": "assets/renraku-design-system/07-navigation.png",
+                      "alt": "保護者と保育士のナビゲーションとアイコン",
+                      "w": 1200,
+                      "h": 780
+                    },
+                    {
+                      "title": "08 / カード・状態表示",
+                      "description": "一覧、タイムライン、連絡・服薬状態",
+                      "src": "assets/renraku-design-system/08-cards-status.png",
+                      "alt": "連絡帳のカードと状態表示の例",
+                      "w": 1200,
+                      "h": 775
+                    }
+                  ]
                 },
                 {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2713-409",
-                  "title": "文字と余白のルール",
-                  "kicker": "04 / LAYOUT",
-                  "ratio": "1200 / 826",
-                  "description": "画面内の文字と余白の使い方をまとめています。"
-                },
-                {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2714-305",
-                  "title": "ボタン・アクション",
-                  "kicker": "05 / ACTIONS",
-                  "ratio": "1200 / 766",
-                  "description": "ボタンや操作の種類を整理しています。"
-                },
-                {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2714-333",
-                  "title": "入力・選択パーツ",
-                  "kicker": "06 / FORMS",
-                  "ratio": "1200 / 1049",
-                  "description": "入力・選択に使うパーツをまとめています。"
-                },
-                {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2714-364",
-                  "title": "役割別のナビゲーション",
-                  "kicker": "07 / NAVIGATION",
-                  "ratio": "1200 / 936",
-                  "description": "保護者と保育士、それぞれのナビゲーションを整理しています。"
-                },
-                {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D2714-459",
-                  "title": "記録と状態のパターン",
-                  "kicker": "08 / PATTERNS",
-                  "ratio": "1200 / 775",
-                  "description": "記録や状態を表す、繰り返し使うUIパターンをまとめています。"
-                },
-                {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D3036-628",
-                  "title": "状態の一覧",
-                  "kicker": "09 / STATE GALLERY",
-                  "ratio": "1200 / 2306",
-                  "description": "画面で扱う状態を一覧で確認できるようにしています。"
-                },
-                {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D3036-1029",
-                  "title": "パターンの詳細",
-                  "kicker": "10 / PATTERN EVIDENCE",
-                  "ratio": "1200 / 1928",
-                  "description": "UIパターンの構成と使い方を詳しく示しています。"
-                },
-                {
-                  "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fz3MRsHNpXtQITVZiT3UZWd%2F%25E9%2580%25A3%25E7%25B5%25A1%25E5%25B8%25B3%3Fnode-id%3D3037-1220",
-                  "title": "画面・状態のカバレッジ",
-                  "kicker": "11 / COVERAGE",
-                  "ratio": "1200 / 1717",
-                  "description": "9つの機能領域にある118画面・状態のカバレッジを整理しています。"
+                  "title": "状態と適用範囲",
+                  "description": "操作状態、失敗時の案内、画面全体への適用。",
+                  "items": [
+                    {
+                      "title": "09 / 選択部品の状態一覧",
+                      "description": "登園、機嫌、症状、共有方法、ナビ状態",
+                      "src": "assets/renraku-design-system/09-component-states.png",
+                      "alt": "連絡帳の選択部品とナビゲーションの状態一覧",
+                      "w": 1200,
+                      "h": 2306
+                    },
+                    {
+                      "title": "10 / 状態と回復パターン",
+                      "description": "保存・送信失敗、空の状態、服薬結果",
+                      "src": "assets/renraku-design-system/10-feedback-recovery.png",
+                      "alt": "連絡帳のエラー、空の状態、服薬結果と回復パターン",
+                      "w": 1200,
+                      "h": 1928
+                    },
+                    {
+                      "title": "11 / 適用範囲",
+                      "description": "119画面における共通部品と画面固有パターン",
+                      "src": "assets/renraku-design-system/11-coverage.png",
+                      "alt": "連絡帳119画面におけるデザインシステムの適用範囲",
+                      "w": 1200,
+                      "h": 1717
+                    }
+                  ]
                 }
               ]
             },
             {
               "type": "text",
               "id": "renraku-ui-disclosure",
-              "text": "9つの機能領域、118画面・状態を分類した自主制作内のルールです。開発実装・チーム運用・利用者／エンジニアによる検証は未実施です。",
-              "size": 14
+              "text": "9つの機能領域、119画面を対象に整理した自主制作内のルールです。利用者・エンジニアによる検証、開発実装、チーム運用は未実施です。",
+              "size": 12
             }
           ]
         },
@@ -4965,3 +5007,4 @@
     }
   ]
 }
+

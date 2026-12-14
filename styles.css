@@ -401,3 +401,18 @@ body:has(#section-sstudio-handoff) #lightbox #large-image {
 
 /* Temporarily hide the design-system area in the Renraku case. */
 #section-renraku-ui-rules{display:none!important}
+
+.design-system-gallery{max-width:1120px;margin:38px auto 0}
+.design-system-group{margin-top:54px}
+.design-system-group-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.design-system-group-heading>span{flex:0 0 auto;color:var(--accent,#8a6a4a);font-size:12px;font-weight:700;letter-spacing:.08em;padding-top:5px}
+.design-system-group-heading h3{margin:0;font-size:21px;line-height:1.35}
+.design-system-group-heading p{margin:5px 0 0;color:var(--muted,#6d6d68);font-size:14px;line-height:1.6}
+.design-system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.design-system-grid.single{grid-template-columns:minmax(0,1fr)}
+.design-system-card{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line,#deded8);border-radius:8px;background:#fff}
+.design-system-card img{display:block;width:100%;height:auto}
+.design-system-card figcaption{display:grid;gap:4px;padding:13px 16px 15px;font-size:14px;line-height:1.5}
+.design-system-card figcaption span{color:var(--muted,#6d6d68);font-size:12px;line-height:1.6}
+@media(max-width:600px){.design-system-group{margin-top:38px}.design-system-grid{grid-template-columns:minmax(0,1fr);gap:14px}.design-system-group-heading h3{font-size:19px}}
+
