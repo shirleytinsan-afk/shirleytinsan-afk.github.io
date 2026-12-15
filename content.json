@@ -1730,6 +1730,129 @@
           ]
         },
         {
+          "id": "sstudio-design-system",
+          "title": "Design System｜制作と確認を支える共通 UI",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "DESIGN SYSTEM / s/studio",
+              "size": 12
+            },
+            {
+              "type": "text",
+              "text": "Design System｜制作と確認を支える共通 UI",
+              "size": 32
+            },
+            {
+              "type": "text",
+              "text": "制作担当と顧客が同じ版の状況を追えるよう、共通部品と役割別の表示を整理しました。画像はクリックして拡大できます。",
+              "size": 16
+            },
+            {
+              "type": "design-system-gallery",
+              "layout": "wide",
+              "groups": [
+                {
+                  "title": "Foundation & Tokens",
+                  "description": "色、文字、寸法の基準と、状態を表す変数の使い分け。",
+                  "items": [
+                    {
+                      "src": "assets/sstudio-design-system/01-foundation.png",
+                      "w": 1344,
+                      "h": 300,
+                      "title": "Foundation",
+                      "description": "基本色、文字、間隔と角丸の基準。",
+                      "alt": "s/studio｜Foundation"
+                    },
+                    {
+                      "src": "assets/sstudio-design-system/01b-tokens.png",
+                      "w": 1344,
+                      "h": 590,
+                      "title": "Tokens & Usage",
+                      "description": "状態色、字号、間隔の尺度と既存変数の扱い。",
+                      "alt": "s/studio｜Tokens & Usage"
+                    }
+                  ]
+                },
+                {
+                  "title": "Components & States",
+                  "description": "タスク・版・フィードバックを区別し、共通部品の状態を整理。",
+                  "items": [
+                    {
+                      "src": "assets/sstudio-design-system/02-components.png",
+                      "w": 1344,
+                      "h": 432,
+                      "title": "Components & States",
+                      "description": "ボタン、状態ラベル、選択中のタスク行。",
+                      "alt": "s/studio｜Components & States"
+                    },
+                    {
+                      "src": "assets/sstudio-design-system/03-status.png",
+                      "w": 1344,
+                      "h": 458,
+                      "title": "Status Rules",
+                      "description": "対象ごとの状態と期限超過の扱い。",
+                      "alt": "s/studio｜Status Rules"
+                    },
+                    {
+                      "src": "assets/sstudio-design-system/04-common.png",
+                      "w": 1344,
+                      "h": 350,
+                      "title": "Common Components",
+                      "description": "検索、絞り込み、一覧、ファイル表示の共通部品。",
+                      "alt": "s/studio｜Common Components"
+                    }
+                  ]
+                },
+                {
+                  "title": "Navigation & Submission",
+                  "description": "役割に応じた画面の入口と、版の提出から共有までの表示。",
+                  "items": [
+                    {
+                      "src": "assets/sstudio-design-system/05-navigation.png",
+                      "w": 1344,
+                      "h": 540,
+                      "title": "Navigation by Role",
+                      "description": "制作担当と顧客のナビゲーション。",
+                      "alt": "s/studio｜Navigation by Role"
+                    },
+                    {
+                      "src": "assets/sstudio-design-system/06-upload.png",
+                      "w": 1344,
+                      "h": 760,
+                      "title": "Upload & Version Flow",
+                      "description": "提出前後の表示と、進捗・通知への反映を想定した流れ。",
+                      "alt": "s/studio｜Upload & Version Flow"
+                    }
+                  ]
+                },
+                {
+                  "title": "Review & Progress",
+                  "description": "成果物の選択、通知、レビューと週報をつなぐ表示パターン。",
+                  "items": [
+                    {
+                      "src": "assets/sstudio-design-system/07-patterns.png",
+                      "w": 1344,
+                      "h": 650,
+                      "title": "Review & Progress Patterns",
+                      "description": "マイルストーン、成果物の選択、通知の状態。",
+                      "alt": "s/studio｜Review & Progress Patterns"
+                    },
+                    {
+                      "src": "assets/sstudio-design-system/07b-review-report.png",
+                      "w": 1344,
+                      "h": 480,
+                      "title": "Review & Report",
+                      "description": "版ごとのコメントと、期間を指定した週報の表示例。",
+                      "alt": "s/studio｜Review & Report"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "126:256",
           "title": "制作担当と顧客の操作デモ",
           "blocks": [
