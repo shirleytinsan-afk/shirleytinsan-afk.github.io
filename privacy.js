@@ -55,15 +55,24 @@
   if (!footer) return;
   const controls = document.createElement('div');
   controls.className = 'privacy-controls';
-  controls.innerHTML = '<a href="/privacy.html">プライバシー</a><button type="button" class="privacy-settings">アクセス解析の設定</button>';
+  controls.innerHTML = '<a href="/privacy.html">プライバシーポリシー</a><button type="button" class="privacy-settings">アクセス解析の設定</button>';
   footer.appendChild(controls);
   const dialog = document.createElement('dialog');
   dialog.className = 'privacy-dialog';
   dialog.setAttribute('aria-labelledby', 'privacy-dialog-title');
   dialog.setAttribute('data-clarity-mask', 'true');
   dialog.innerHTML = '<h2 id="privacy-dialog-title">アクセス解析の設定</h2><p>Microsoft Clarity を使い、閲覧ページ、クリック、スクロール、滞在時間、端末情報を分析します。同意した場合のみ読み込みます。入力欄と連絡先はマスキングします。</p><p><a href="/privacy.html">プライバシーの詳細</a></p><div class="privacy-actions"><button type="button" data-choice="denied">同意しない</button><button type="button" data-choice="granted">同意する</button><button type="button" class="privacy-close">閉じる</button></div>';
-  document.body.appendChild(dialog);
-  const openSettings = () => { if (!dialog.open) dialog.showModal(); };
+  const header = document.querySelector('.site-header');
+  header.after(dialog);
+  const openSettings = () => {
+    const banner = document.querySelector('.privacy-banner');
+    if (banner) banner.hidden = true;
+    if (!dialog.open) dialog.show();
+  };
+  dialog.addEventListener('close', () => {
+    const banner = document.querySelector('.privacy-banner');
+    if (banner) banner.hidden = false;
+  });
   controls.querySelector('button').addEventListener('click', openSettings);
   dialog.addEventListener('click', event => {
     const choice = event.target.closest('[data-choice]')?.dataset.choice;
@@ -76,15 +85,18 @@
     const banner = document.createElement('aside');
     banner.className = 'privacy-banner';
     banner.setAttribute('aria-label', 'アクセス解析の同意');
-    banner.innerHTML = '<p>サイト改善のため、同意をいただいた場合に Microsoft Clarity で閲覧状況を分析します。 <a href="/privacy.html">詳細</a></p><div class="privacy-actions"><button type="button" data-choice="denied">同意しない</button><button type="button" data-choice="granted">同意する</button></div>';
+    banner.innerHTML = '<p>サイト改善のため、Microsoft Clarityを使用しています。</p><a class="privacy-policy-link" href="/privacy.html">プライバシーポリシー</a><div class="privacy-actions"><button type="button" data-choice="denied">同意しない</button><button type="button" data-choice="granted">同意する</button></div>';
     banner.addEventListener('click', event => {
       const selected = event.target.closest('[data-choice]')?.dataset.choice;
       if (selected) choose(selected);
     });
-    document.body.appendChild(banner);
+    header.after(banner);
   }
   if (location.hash === '#privacy-settings') openSettings();
   window.addEventListener('storage', event => {
-    if (event.key === key && event.newValue !== 'granted' && window.__portfolioClarityStarted) location.reload();
+    if (event.key === key && event.newValue !== 'granted' && window.__portfolioClarityStarted) {
+      clearCookies();
+      location.reload();
+    }
   });
 })();
