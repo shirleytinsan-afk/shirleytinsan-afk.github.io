@@ -429,3 +429,47 @@ body:has(#section-sstudio-handoff) #lightbox #large-image {
   border-radius: 6% / 2.76%;
   box-shadow: 0 14px 28px rgba(0, 0, 0, .38), 0 3px 8px rgba(0, 0, 0, .22);
 }
+
+/* Portfolio review: preserve the original artwork and expose the reasoning beside it. */
+.decision-guide{border-top:1px solid var(--line);padding:36px 0 28px}
+.guide-heading h2{font-size:clamp(25px,3vw,38px);margin:8px 0}
+.guide-heading>p:last-child,.guide-flows>p{color:var(--muted);font-size:14px}
+.decision-list{list-style:none;margin:22px 0 0;padding:0}
+.decision-list>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.decision-number{font-size:13px;color:#65764d;letter-spacing:.08em;padding-top:5px}
+.decision-list h3,.guide-flow h3{font-size:20px;line-height:1.5;margin-bottom:10px}
+.decision-list dl,.review-note dl{margin:0 0 10px}
+.decision-list dl>div,.review-note dl>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;margin:5px 0;font-size:14px;line-height:1.8}
+.decision-list dt,.review-note dt{color:var(--muted);font-weight:600}
+.decision-list dd,.review-note dd{margin:0}
+.decision-list .text-link,.guide-nav .text-link,.review-note .text-link{font-size:13px}
+.decision-preview{display:inline-flex;align-items:center;gap:12px;margin:8px 16px 8px 0;vertical-align:middle;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.decision-preview img{width:108px;height:72px;object-fit:contain;background:#e9e9e3;border-radius:5px}
+.guide-flows{padding:22px 0}
+.guide-flow{margin:12px 0}
+.guide-flow h3{font-size:15px;margin:0 0 6px}
+.guide-flow ol{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;padding:0;margin:0}
+.guide-flow li{font-size:13px;line-height:1.6}
+.guide-flow li+li::before{content:'→';padding-right:10px;color:var(--muted)}
+.review-note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.review-note summary{font-size:15px;font-weight:600;cursor:pointer}
+.review-note>div{padding:12px 0}
+.review-note p{font-size:14px;line-height:1.8;margin:8px 0}
+.guide-nav{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:16px}
+/* Keep the enlargement control outside the screenshot. */
+.image-trigger>span{position:static;display:table;margin:8px 0 0 auto;padding:5px 10px;font-size:11px;opacity:1}
+@media(max-width:600px){
+ .decision-guide{padding:24px 0}
+ .decision-list>li{grid-template-columns:26px minmax(0,1fr);gap:8px;padding:16px 0}
+ .decision-list dl>div,.review-note dl>div{grid-template-columns:1fr;gap:0;margin:8px 0}
+ .decision-list h3{font-size:18px}
+ .decision-preview{display:flex}
+ .prototype-shell .prototype-actions #external-proto{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+}
+
+/* Separate the foreground phone from the overlapping desktop screen. */
+.hero-phone {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .16),
+              0 3px 8px rgba(0, 0, 0, .30),
+              0 18px 38px rgba(0, 0, 0, .42);
+}

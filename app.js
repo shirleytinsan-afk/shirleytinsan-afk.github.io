@@ -1,13 +1,20 @@
+import { cases, homeEditorial, previews, reviewNotes, systemNotes, toolLabels } from './editorial.js?v=review-20261220';
 const main = document.querySelector('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text = s => esc(s).replace(/\n/g,'<br>');
 const url = value => { try {const u=new URL(value,location.origin);return ['https:','http:','mailto:'].includes(u.protocol)?u.href:'#';}catch{return '#';} };
 let content;
-try { const r=await fetch('/content.json?v=portfolio-clean-20261218');if(!r.ok)throw new Error();content=await r.json();const order=['renraku','sstuido','mini-arcade','cosmo'];content.projects=content.projects.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));render(); }
+try { const r=await fetch('/content.json?v=review-20261220');if(!r.ok)throw new Error();content=await r.json();const order=['renraku','sstuido','cosmo','mini-arcade'];content.projects=content.projects.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));render(); }
 catch {main.innerHTML='<div class="container error"><h1>読み込みできませんでした</h1><p>ページを再読み込みしてください。</p><button onclick="location.reload()">再読み込み</button></div>';}
 
-function card(p){return `<a class="project-card ${p.id==='renraku'?'phone-card':''}" href="${p.external?esc(url(p.external)):'/?project='+p.id}" ${p.external?'target="_blank" rel="noopener noreferrer"':''}><div class="card-art" style="--card-bg:${esc(p.color)}"><img src="/${esc(p.cover)}" alt="${esc(p.title)}のUI画面" loading="lazy" width="1440" height="1080">${p.id==='renraku'?'<img class="second-phone" src="/assets/renraku-1.png" alt="連絡帳の送信確認画面" loading="lazy">':''}<span class="card-arrow" aria-hidden="true">↗</span></div><p class="eyebrow">${esc(p.category)}</p><h3>${esc(p.title)}</h3><p>${text(p.summary)}</p><small>担当｜${esc(p.role)}</small>${p.id==='mini-arcade'?'<small class="card-disclosure">掲載画面は個人コンセプト版</small>':''}<span class="card-link">${p.external?'ケーススタディを見る →':'ケーススタディを見る →'}</span></a>`;}
-function home(){const s=content.site;return `<section class="hero" id="top"><div class="container hero-grid"><div><p class="eyebrow"><i></i> SHIRLEY TIN — UI / UX DESIGNER</p><h1>${text(s.headline)}</h1><p class="hero-intro">${text(s.intro)}</p><a class="pill" href="#works">制作実績を見る <span>↘</span></a></div><div class="hero-visual" aria-hidden="true"><div class="orbit"></div><img class="hero-desktop" src="/assets/126-182.png" alt="" fetchpriority="high"><img class="hero-phone" src="/assets/renraku-0.png" alt=""></div></div></section><section class="container works" id="works"><div class="section-heading"><div><h2>制作実績</h2></div></div><div class="project-grid portfolio-grid">${content.projects.map(card).join('')}</div></section><section class="about" id="about"><div class="container about-grid"><div><h2>自己紹介</h2><div class="asterisk" aria-hidden="true">✳</div></div><div><h3>${text(s.aboutTitle)}</h3><p>${text(s.about)}</p><p class="about-work-links"><a class="text-link" href="/?project=renraku">モバイルUI</a> · <a class="text-link" href="/?project=sstuido">業務UI</a> · <a class="text-link" href="/?project=mini-arcade">機器の量産UI</a></p><ul class="skills">${s.skills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${s.resume?`<a class="text-link" href="${esc(url(s.resume))}">履歴書 ↗</a>`:''}${s.careerHistory?`<a class="text-link" href="${esc(url(s.careerHistory))}">職務経歴書 ↗</a>`:''}</div></div></section><section class="container contact contact-compact" id="contact" data-clarity-mask="true"><h2>お問い合わせ</h2><div class="contact-grid"><div><p>採用・面談のご相談は、メールにてお気軽にご連絡ください。</p>${s.email?`<a class="contact-email" href="mailto:${esc(s.email)}">${esc(s.email)}</a><div class="contact-actions"><a class="pill dark" href="mailto:${esc(s.email)}?subject=${encodeURIComponent("ポートフォリオを拝見してのお問い合わせ")}">メールを作成する ↗</a><button class="pill" type="button" id="copy-email">コピー</button></div><p class="note">メールアプリが開かない場合は、アドレスをコピーしてご利用ください。</p><p class="note contact-status" id="contact-status" role="status" aria-live="polite"></p>`:'<p class="note">連絡先は公開に向けて準備中です。</p>'}</div></div></section>`;}
+function card(p) {
+ const e=cases[p.id];
+ return `<a class="project-card ${p.id==='renraku'?'phone-card':''}" href="/?project=${esc(p.id)}">
+ <div class="card-art" style="--card-bg:${esc(p.color)}"><img src="/${esc(p.cover)}" alt="${esc(p.title)}のUI画面" loading="lazy" decoding="async" width="1440" height="1080">${p.id==='renraku'?'<img class="second-phone" src="/assets/renraku-1.png" alt="連絡帳の送信確認画面" loading="lazy" decoding="async">':''}<span class="card-arrow" aria-hidden="true">↗</span></div>
+ <p class="eyebrow">${esc(e.category)}</p><h3>${esc(p.title)}</h3><p>${esc(e.focus)}</p><small>担当｜${esc(e.role)}</small><span class="card-link">ケーススタディを見る →</span></a>`;
+}
+
+function home(){const s=content.site;return `<section class="hero" id="top"><div class="container hero-grid"><div><p class="eyebrow"><i></i> SHIRLEY TIN — UI / UX DESIGNER</p><h1>${text(homeEditorial.headline)}</h1><p class="hero-intro">${text(homeEditorial.intro)}</p><a class="pill" href="#works">制作実績を見る <span>↘</span></a></div><div class="hero-visual" aria-hidden="true"><div class="orbit"></div><img class="hero-desktop" src="/assets/126-182.png" alt="" fetchpriority="high"><img class="hero-phone" src="/assets/renraku-0.png" alt=""></div></div></section><section class="container works" id="works"><div class="section-heading"><div><h2>制作実績</h2></div></div><div class="project-grid portfolio-grid">${content.projects.map(card).join('')}</div></section><section class="about" id="about"><div class="container about-grid"><div><h2>自己紹介</h2><div class="asterisk" aria-hidden="true">✳</div></div><div><h3>${text(s.aboutTitle)}</h3><p>${text(s.about)}</p><p class="about-work-links"><a class="text-link" href="/?project=renraku">モバイルUI</a> · <a class="text-link" href="/?project=sstuido">業務UI</a> · <a class="text-link" href="/?project=mini-arcade">機器の量産UI</a></p><ul class="skills">${homeEditorial.skills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${s.resume?`<a class="text-link" href="${esc(url(s.resume))}">履歴書 ↗</a>`:''}${s.careerHistory?`<a class="text-link" href="${esc(url(s.careerHistory))}">職務経歴書 ↗</a>`:''}</div></div></section><section class="container contact contact-compact" id="contact" data-clarity-mask="true"><h2>お問い合わせ</h2><div class="contact-grid"><div><p>採用・面談のご相談は、メールにてお気軽にご連絡ください。</p>${s.email?`<a class="contact-email" href="mailto:${esc(s.email)}">${esc(s.email)}</a><div class="contact-actions"><a class="pill dark" href="mailto:${esc(s.email)}?subject=${encodeURIComponent("ポートフォリオを拝見してのお問い合わせ")}">メールを作成する ↗</a><button class="pill" type="button" id="copy-email">コピー</button></div><p class="note">メールアプリが開かない場合は、アドレスをコピーしてご利用ください。</p><p class="note contact-status" id="contact-status" role="status" aria-live="polite"></p>`:'<p class="note">連絡先は公開に向けて準備中です。</p>'}</div></div></section>`;}
 
 function screenCaptions(captions){
  return `<div class="screen-captions" style="--screen-count:${captions.length}">${captions.map(caption=>`<strong>${esc(caption)}</strong>`).join('')}</div>`;
@@ -34,7 +41,7 @@ function action({label,index,start}){
 }
 function overview(p){
  const o=p.overview;
- return `<header class="case-heading case-overview"><div><p class="eyebrow">${esc(p.category)}</p><h1>${esc(p.title)}</h1><p class="case-summary">${text(p.summary)}</p>${o.decision?`<p class="case-decision">${text(o.decision)}</p>`:''}<dl class="case-facts"><div><dt>担当</dt><dd>${esc(o.scope)}</dd></div><div><dt>制作・検証状況</dt><dd>${esc(o.status)}</dd></div></dl>${action(o.action)}</div><div class="case-main-visual">${o.evidence?.length?`<div class="case-image-pair case-image-pair-captioned case-evidence">${o.evidence.map(item=>figure(item,true,'top')).join('')}</div>`:figure(o.image)}</div></header>`;
+ return `<header class="case-heading case-overview"><div><p class="eyebrow">${esc(cases[p.id].category)}</p><h1>${esc(p.title)}</h1><p class="case-summary">${esc(cases[p.id].focus)}</p>${o.decision?`<p class="case-decision">${text(o.decision)}</p>`:''}<dl class="case-facts"><div><dt>担当</dt><dd>${esc(o.scope)}</dd></div><div><dt>使用ツール</dt><dd>${esc(toolLabels[p.id])}</dd></div><div><dt>制作・検証状況</dt><dd>${esc(o.status)}</dd></div></dl>${action(o.action)}</div><div class="case-main-visual">${o.evidence?.length?`<div class="case-image-pair case-image-pair-captioned case-evidence">${o.evidence.map(item=>figure(item,true,'top')).join('')}</div>`:figure(o.image)}</div></header>`;
 }
 
 function block(b){
@@ -73,8 +80,62 @@ function revealSection(id){
  }
  target.scrollIntoView();
 }
-function detail(p){return `<div class="container case-page" id="top"><div class="case-topline"><a href="/#works">← 制作実績</a><span>${esc(p.title)} / CASE STUDY</span></div>${overview(p)}<details class="contents"><summary>目次 <span>${p.sections.length} SECTIONS ${p.prototypes?.length?'＋ PROTOTYPE':''}</span></summary><ol>${p.sections.map(s=>`<li><a href="#section-${s.id.replace(':','-')}">${esc(s.title)}</a></li>`).join('')}${p.prototypes?.length&&!p.sections.some(s=>s.prototypeAfter)?'<li><a href="#prototype">インタラクティブプロトタイプ</a></li>':''}</ol></details>${p.sections.map((s,i)=>caseSection(s,p,i===0)+(s.prototypeAfter?prototype(p):'')).join('')}${p.sections.some(s=>s.prototypeAfter)?'':prototype(p)}<div class="case-end"><a class="pill dark" href="/#works">すべての制作実績へ ←</a><p>次のプロジェクト</p><div class="next-projects">${content.projects.filter(x=>x.id!==p.id&&!x.external).map(x=>`<a href="/?project=${x.id}">${esc(x.title)} ↗</a>`).join('')}</div></div></div>`;}
-function render(){const id=new URLSearchParams(location.search).get('project');const p=content.projects.find(p=>p.id===id&&p.sections);main.innerHTML=id&&!p?'<section class="container error"><h1>ページが見つかりません</h1><a href="/">制作実績へ戻る</a></section>':p?detail(p):home();document.title=p?`${p.title} — Shirley Tin`:'Shirley Tin — Design Portfolio';if(p?.prototypes?.length)wirePrototype(p);wireImages();wireContact();wireReportComparison();document.querySelectorAll('.contents a[href^="#section-"]').forEach(a=>a.addEventListener('click',()=>{revealSection(a.hash.slice(1));}));if(location.hash)setTimeout(()=>revealSection(decodeURIComponent(location.hash.slice(1))),50);}
+function sectionLink(id,label) {
+ return `<a class="text-link" data-section-jump href="#${esc(sectionId(id))}">${esc(label)} ↗</a>`;
+}
+function previewLink(id) {
+ const [src,label]=previews[id];
+ return `<a class="decision-preview" data-section-jump href="#${esc(sectionId(id))}"><img src="/${esc(src)}" alt="" loading="lazy" decoding="async"><span>${esc(label)} ↗</span></a>`;
+}
+function reviewNote(p) {
+ const note=reviewNotes[p.id];
+ if(!note)return '';
+ return `<details class="review-note"><summary>${esc(note.title)}・仕様メモ</summary>
+ <div><dl>${note.rows.map(([title,body])=>`<div><dt>${esc(title)}</dt><dd>${esc(body)}</dd></div>`).join('')}</dl>
+ <p>${esc(note.note)}</p><p>${esc(note.spec)}</p>${sectionLink(note.section,'関連する設計資料を見る')}</div></details>`;
+}
+
+
+function systemNote(p) {
+ const note=systemNotes[p.id];
+ if(!note)return '';
+ return `<details class="review-note"><summary>デザインシステム・仕様の確認</summary><div><p>${esc(note.text)}</p>
+ ${note.matrix?`<div class="case-table"><table><caption>画面上の役割と表示範囲</caption><thead><tr><th>役割</th><th>操作</th><th>表示対象</th></tr></thead><tbody>${note.matrix.map(row=>`<tr>${row.map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>画面上の整理です。システムの権限制御は未実装です。</p>`:''}
+ ${sectionLink(note.section,'掲載資料を見る')}</div></details>`;
+}
+function decisionGuide(p) {
+ const e=cases[p.id];
+ if(!e)return '';
+ return `<section class="decision-guide" id="design-decisions" aria-labelledby="decision-title">
+ <div class="guide-heading"><p class="eyebrow">DESIGN DECISIONS</p><h2 id="decision-title">設計判断の要点</h2><p>判断の背景と、対応する画面・説明を順に確認できます。</p></div>
+ <ol class="decision-list">${e.decisions.map((d,i)=>`<li><span class="decision-number">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(d.title)}</h3><dl><div><dt>課題</dt><dd>${esc(d.problem)}</dd></div><div><dt>設計判断</dt><dd>${esc(d.choice)}</dd></div><div><dt>取捨・確認</dt><dd>${esc(d.tradeoff)}</dd></div></dl>${previews[d.section]?previewLink(d.section):''}${sectionLink(d.section,'画面と設計の詳細を見る')}</div></li>`).join('')}</ol>
+ <div class="guide-flows"><p class="eyebrow">FLOW / 既存資料の整理</p>${e.flows.map(f=>`<div class="guide-flow"><h3>${esc(f.label)}</h3><ol>${f.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`).join('')}</div>
+ ${systemNote(p)}${reviewNote(p)}<nav class="guide-nav" aria-label="ケーススタディの関連箇所">${sectionLink(e.validation,p.id==='mini-arcade'?'量産・発売の担当を見る':'検証・今後の課題を見る')}${e.prototype?'<a class="text-link" href="#prototype">操作デモへ ↗</a>':''}<a class="text-link" href="#case-contents">全章・デザインシステムへ ↓</a></nav>
+ </section>`;
+}
+
+
+function orderedSections(p) {
+ const sections=p.sections.map(s=>({...s,children:s.children?[...s.children]:undefined}));
+ if(p.id==='renraku'){
+  const appendix=sections.find(s=>s.id==='renraku-appendix');
+  const morning=appendix?.children?.find(s=>s.id==='3247:6735');
+  if(morning){
+   appendix.children=appendix.children.filter(s=>s.id!==morning.id);
+   sections.splice(sections.findIndex(s=>s.id==='2837:1140')+1,0,{...morning,collapsed:false});
+  }
+ }
+ if(p.id==='sstuido'){
+  const index=sections.findIndex(s=>s.id==='146:162');
+  if(index!==-1){
+   const [dashboard]=sections.splice(index,1);
+   sections.splice(sections.findIndex(s=>s.id==='sstudio-handoff')+1,0,{...dashboard,collapsed:false});
+  }
+ }
+ return sections;
+}
+function detail(p){const sections=orderedSections(p);return `<div class="container case-page" id="top"><div class="case-topline"><a href="/#works">← 制作実績</a><span>${esc(p.title)} / CASE STUDY</span></div>${overview(p)}${decisionGuide(p)}<details class="contents" id="case-contents"><summary>目次 <span>${sections.length} SECTIONS ${p.prototypes?.length?'＋ PROTOTYPE':''}</span></summary><ol>${sections.map(s=>`<li><a href="#section-${s.id.replace(':','-')}">${esc(s.title)}</a></li>`).join('')}${p.prototypes?.length&&!sections.some(s=>s.prototypeAfter)?'<li><a href="#prototype">インタラクティブプロトタイプ</a></li>':''}</ol></details>${sections.map((s,i)=>caseSection(s,p,i===0)+(s.prototypeAfter?prototype(p):'')).join('')}${sections.some(s=>s.prototypeAfter)?'':prototype(p)}<div class="case-end"><a class="pill dark" href="/#works">すべての制作実績へ ←</a><p>次のプロジェクト</p><div class="next-projects">${content.projects.filter(x=>x.id!==p.id&&!x.external).map(x=>`<a href="/?project=${x.id}">${esc(x.title)} ↗</a>`).join('')}</div></div></div>`;}
+function render(){const id=new URLSearchParams(location.search).get('project');const p=content.projects.find(p=>p.id===id&&p.sections);main.innerHTML=id&&!p?'<section class="container error"><h1>ページが見つかりません</h1><a href="/">制作実績へ戻る</a></section>':p?detail(p):home();document.title=p?`${p.title} — Shirley Tin`:'Shirley Tin — Design Portfolio';if(p?.prototypes?.length)wirePrototype(p);wireImages();wireContact();wireReportComparison();document.querySelectorAll('.contents a[href^="#section-"], [data-section-jump]').forEach(a=>a.addEventListener('click',()=>{revealSection(a.hash.slice(1));}));if(location.hash)setTimeout(()=>revealSection(decodeURIComponent(location.hash.slice(1))),50);}
 function wirePrototype(p){const frame=document.querySelector('#prototype-frame');const tabs=[...document.querySelectorAll('[data-proto]')];let active=0,startOverride='';
  const select=(i,start='')=>{active=i;startOverride=start;const t=p.prototypes[i];const target=new URL(t.url,location.origin);if(start)target.searchParams.set('start',start);frame.src=target.href;frame.title=`${p.title} — ${t.label} プロトタイプ`;document.querySelector('#external-proto').href=target.href;document.querySelector('#proto-description').textContent=`${t.label} / ${t.description}`;document.querySelector('#prototype-panel').setAttribute('aria-labelledby',`proto-tab-${i}`);tabs.forEach((b,n)=>{b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1;});};
  document.querySelectorAll('[data-prototype-link]').forEach(link=>link.addEventListener('click',()=>select(Number(link.dataset.prototypeLink),link.dataset.prototypeStart||'')));
